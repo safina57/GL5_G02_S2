@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tawa Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>
+  /* Layout: phone frames on a neutral canvas, Geist-style tokens (Vercel design language) */
+  :root{
+    --bg-100:#fafafa; --bg-200:#ffffff; --gray-100:#f2f2f2; --gray-200:#ebebeb; --gray-400:#eaeaea;
+    --gray-600:#a8a8a8; --gray-900:#666666; --gray-1000:#171717;
+    --blue:#006bff; --blue-bg:#ebf5ff;
+    --green:#297a3a; --green-bg:#e9f8ee;
+    --amber:#a35200; --amber-bg:#fff4d6;
+    --red:#cb2a2f; --red-bg:#ffebec;
+    --sans:"Geist","Inter","Helvetica Neue",Arial,sans-serif;
+    --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:var(--gray-100);color:var(--gray-1000);-webkit-font-smoothing:antialiased}
+  svg.i{width:16px;height:16px;flex:none;stroke-width:1.75}
+  .wrap{display:flex;flex-wrap:wrap;gap:28px;padding:28px;justify-content:center;align-items:flex-start}
+  .cap{font-size:13px;font-weight:500;color:var(--gray-900);text-align:center;margin-top:12px;max-width:330px}
+  .cap b{font-family:var(--mono);color:var(--gray-1000);margin-right:6px}
+  .phone{width:330px;height:680px;background:var(--bg-100);border-radius:36px;border:9px solid #0a0a0a;
+         overflow:hidden;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.12);display:flex;flex-direction:column}
+  .status{height:28px;font:500 11px var(--mono);display:flex;justify-content:space-between;align-items:center;padding:0 20px;background:var(--bg-200)}
+  .top{background:var(--bg-200);padding:8px 16px 14px;border-bottom:1px solid var(--gray-400)}
+  .brand{display:flex;align-items:center;gap:8px}
+  .logo{width:22px;height:22px;border-radius:6px;background:var(--gray-1000);color:#fff;display:flex;align-items:center;justify-content:center}
+  .logo svg{width:13px;height:13px}
+  .top h1{font-size:17px;font-weight:600;letter-spacing:-.02em}
+  .top .sub{font-size:12px;color:var(--gray-900);margin-top:6px;display:flex;align-items:center;gap:5px}
+  .lang{margin-left:auto;font:500 11px var(--mono);border:1px solid var(--gray-400);border-radius:6px;padding:3px 7px;color:var(--gray-900)}
+  .body{flex:1;overflow:auto;padding:14px 12px}
+  .label{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--gray-900);margin:2px 4px 8px}
+  .card{background:var(--bg-200);border:1px solid var(--gray-400);border-radius:12px;padding:12px;margin-bottom:8px}
+  .row{display:flex;align-items:center;gap:12px}
+  .line{min-width:42px;height:34px;border-radius:8px;font:600 14px var(--mono);display:flex;align-items:center;justify-content:center;border:1px solid var(--gray-400);background:var(--gray-100)}
+  .eta{font:600 18px var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .muted{font-size:12px;color:var(--gray-900);line-height:1.4}
+  .badge{display:inline-flex;align-items:center;gap:4px;font:500 11px var(--sans);border-radius:999px;padding:2px 8px;margin-top:6px}
+  .badge svg{width:12px;height:12px}
+  .b-ok{background:var(--green-bg);color:var(--green)} .b-mid{background:var(--amber-bg);color:var(--amber)} .b-low{background:var(--red-bg);color:var(--red)}
+  .btn{display:flex;align-items:center;gap:10px;width:100%;border-radius:8px;padding:11px 12px;font:500 14px var(--sans);cursor:pointer;margin-top:8px;border:1px solid var(--gray-400);background:var(--bg-200);color:var(--gray-1000);text-align:left}
+  .btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .primary{background:var(--gray-1000);border-color:var(--gray-1000);color:#fff;justify-content:center}
+  .big{padding:15px 14px;font-size:14.5px}
+  .big .ic{width:30px;height:30px;border-radius:8px;background:var(--gray-100);display:flex;align-items:center;justify-content:center}
+  .nav{height:58px;background:var(--bg-200);border-top:1px solid var(--gray-400);display:flex}
+  .nav div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--gray-900);padding-top:10px;cursor:pointer}
+  .nav div svg{width:18px;height:18px}
+  .nav div.on{color:var(--gray-1000);font-weight:600}
+  .note{display:flex;gap:8px;align-items:flex-start;border-radius:10px;padding:10px;font-size:12.5px;line-height:1.4;margin-bottom:10px;border:1px solid}
+  .n-amber{background:var(--amber-bg);border-color:#ffd98a;color:#6b3600}
+  .n-blue{background:var(--blue-bg);border-color:#b8dbff;color:#0a4dab}
+  .price{font:600 13px var(--mono);white-space:nowrap}
+  .p0{color:var(--green)} .p1{color:var(--amber)}
+  .opt .row{align-items:flex-start}
+  .tl{display:flex;flex-direction:column;gap:10px}
+  .tl p{font-size:12.5px;display:flex;gap:10px;align-items:baseline}
+  .tl p span{font:500 12px var(--mono);color:var(--gray-900);min-width:40px}
+  .foot{font:400 11px var(--mono);color:var(--gray-600);text-align:center;padding:8px}
+  .toast{position:absolute;left:14px;right:14px;bottom:70px;background:var(--gray-1000);color:#fff;border-radius:10px;padding:11px 12px;font-size:13px;display:none;align-items:center;gap:8px}
+  /* feature phone */
+  .fp{width:250px;height:560px;background:#1f1f1f;border-radius:40px 40px 30px 30px;padding:26px 18px;box-shadow:0 16px 40px rgba(0,0,0,.18)}
+  .fp .scr{background:#d7dfcf;height:300px;border-radius:6px;padding:10px;font:12px var(--mono);color:#1c2a12;line-height:1.4;border:4px solid #0f0f0f}
+  .fp .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .fp .keys div{background:#3a3a3a;color:#eee;border-radius:12px;height:38px;display:flex;align-items:center;justify-content:center;font:500 15px var(--mono)}
+  /* poster */
+  .poster{width:300px;height:560px;background:#fff;border:1px solid var(--gray-400);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 16px 40px rgba(0,0,0,.08)}
+  .poster .hd{background:var(--gray-1000);color:#fff;padding:16px 18px}
+  .poster .hd h2{font-size:22px;font-weight:600;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+  .poster .in{padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+  .qr{width:150px;height:150px;margin:2px auto;display:grid;grid-template-columns:repeat(21,1fr);border:6px solid #fff;outline:1px solid var(--gray-400)}
+  .qr i{background:#000} .qr i.w{background:#fff}
+  .code{font:600 22px var(--mono);text-align:center;letter-spacing:-.01em}
+  .poster table{font-size:12px;width:100%;border-collapse:collapse}
+  .poster td{border-top:1px solid var(--gray-400);padding:6px 2px}
+  .poster td:first-child{font-family:var(--mono);font-weight:600}
+  .single{display:flex;flex-direction:column;align-items:center;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .tabs{display:flex;gap:4px;margin-bottom:18px;flex-wrap:wrap;justify-content:center;background:var(--bg-200);border:1px solid var(--gray-400);border-radius:10px;padding:4px}
+  .tabs button{border:0;background:transparent;border-radius:7px;padding:7px 12px;font:500 13px var(--sans);cursor:pointer;color:var(--gray-900)}
+  .tabs button.on{background:var(--gray-1000);color:#fff}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<template id="t-home">
+<div class="phone">
+  <div class="status"><span>07:38</span><span>4G 62%</span></div>
+  <div class="top">
+    <div class="brand"><div class="logo">{{bus}}</div><h1>Tawa</h1><span class="lang">FR / عربي</span></div>
+    <div class="sub">{{map-pin}} Arrêt favori : Centre Urbain Nord (INSAT)</div>
+  </div>
+  <div class="body">
+    <div class="label">Prochains passages estimés</div>
+    <div class="card"><div class="row"><div class="line">28</div><div><div class="eta">6 à 10 min</div><div class="muted">Vu à Ariana Centre il y a 3 min</div><span class="badge b-ok">{{shield-check}} Fiable, 4 signalements</span></div></div></div>
+    <div class="card"><div class="row"><div class="line">5D</div><div><div class="eta">env. 25 min</div><div class="muted">Horaire théorique seulement</div><span class="badge b-mid">{{hourglass}} Incertain, 0 signalement</span></div></div></div>
+    <div class="card"><div class="row"><div class="line">M2</div><div><div class="eta">Perturbé</div><div class="muted">Rame arrêtée à République, il y a 7 min</div><span class="badge b-low">{{triangle-alert}} Alerte, 3 usagers</span></div></div></div>
+    <button class="btn primary" data-go="report">{{megaphone}} Je vois un bus ou un métro</button>
+    <button class="btn" data-go="planb">{{shuffle}} Plan B au même budget</button>
+    <p class="foot">Prototype v1, données fictives</p>
+  </div>
+  <div class="nav"><div class="on" data-go="home">{{house}}Arrêts</div><div data-go="report">{{megaphone}}Signaler</div><div data-go="planb">{{shuffle}}Plan B</div><div data-go="trip">{{clock}}Mon trajet</div></div>
+</div>
+<div class="cap"><b>01</b>Accueil : fourchette et indice de confiance</div>
+</template>
+
+<template id="t-report">
+<div class="phone">
+  <div class="status"><span>07:41</span><span>4G 61%</span></div>
+  <div class="top">
+    <div class="brand"><div class="logo">{{bus}}</div><h1>Signaler en un geste</h1></div>
+    <div class="sub">{{map-pin}} Centre Urbain Nord, sans compte</div>
+  </div>
+  <div class="body">
+    <button class="btn big" data-toast><span class="ic">{{bus}}</span>Le 28 passe ici maintenant</button>
+    <button class="btn big" data-toast><span class="ic">{{user-round-x}}</span>Bus plein, je n'ai pas pu monter</button>
+    <button class="btn big" data-toast><span class="ic">{{hourglass}}</span>Aucun bus depuis 30 min</button>
+    <button class="btn big" data-toast><span class="ic">{{triangle-alert}}</span>Ligne ou station perturbée</button>
+    <div class="card" style="margin-top:14px"><div class="row"><span>{{lock}}</span><div class="muted">Aucune donnée personnelle. Position arrondie à l'arrêt, identifiant anonyme renouvelé chaque jour.</div></div></div>
+    <div class="card"><div class="row"><span>{{star}}</span><div class="muted">Fiabilité de vos signalements : <b style="color:var(--gray-1000)">92 %</b>, validés par d'autres usagers.</div></div></div>
+  </div>
+  <div class="toast">{{shield-check}} Merci. 17 usagers en attente sur cette ligne sont informés.</div>
+  <div class="nav"><div data-go="home">{{house}}Arrêts</div><div class="on" data-go="report">{{megaphone}}Signaler</div><div data-go="planb">{{shuffle}}Plan B</div><div data-go="trip">{{clock}}Mon trajet</div></div>
+</div>
+<div class="cap"><b>02</b>Signalement collaboratif anonyme</div>
+</template>
+
+<template id="t-planb">
+<div class="phone">
+  <div class="status"><span>07:52</span><span>3G 58%</span></div>
+  <div class="top">
+    <div class="brand"><div class="logo">{{bus}}</div><h1>Plan B</h1></div>
+    <div class="sub">{{route}} INSAT avant 08:30, budget habituel</div>
+  </div>
+  <div class="body">
+    <div class="note n-amber">{{hourglass}}<span>Attente du 28 supérieure à 20 min et M2 perturbé. Alternatives triées par surcoût :</span></div>
+    <div class="card opt"><div class="row"><div class="line">41</div><div style="flex:1"><b style="font-weight:600">Bus 41 et 9 min à pied</b><div class="muted">Arrivée estimée 08:21, confiance moyenne</div></div><div class="price p0">+0 DT</div></div></div>
+    <div class="card opt"><div class="row"><div class="line">{{users}}</div><div style="flex:1"><b style="font-weight:600">Covoiturage étudiant</b><div class="muted">Départ d'Ariana à 07:58, 2 places, comptes campus vérifiés</div></div><div class="price p0">1 DT</div></div></div>
+    <div class="card opt"><div class="row"><div class="line">{{car-taxi-front}}</div><div style="flex:1"><b style="font-weight:600">Taxi collectif</b><div class="muted">Station à 4 min, départ quand il est plein</div></div><div class="price p1">+1,5 DT</div></div></div>
+    <button class="btn" data-go="trip">{{bell}} Me prévenir si le 28 est signalé</button>
+    <p class="foot">Prix et horaires fictifs</p>
+  </div>
+  <div class="nav"><div data-go="home">{{house}}Arrêts</div><div data-go="report">{{megaphone}}Signaler</div><div class="on" data-go="planb">{{shuffle}}Plan B</div><div data-go="trip">{{clock}}Mon trajet</div></div>
+</div>
+<div class="cap"><b>03</b>Plan B classé par surcoût</div>
+</template>
+
+<template id="t-trip">
+<div class="phone">
+  <div class="status"><span>07:30</span><span>Hors ligne</span></div>
+  <div class="top">
+    <div class="brand"><div class="logo">{{bus}}</div><h1>Mon trajet habituel</h1></div>
+    <div class="sub">{{route}} Ariana vers INSAT, lundi au vendredi</div>
+  </div>
+  <div class="body">
+    <div class="note n-blue">{{wifi-off}}<span>Hors connexion : horaires théoriques et derniers signalements en mémoire, mis à jour à 07:12.</span></div>
+    <div class="card"><div class="tl">
+      <p><span>07:30</span>Départ de la maison, 6 min à pied</p>
+      <p><span>07:36</span>Arrêt Ariana Centre, bus 28 (régularité sur 7 jours : 68 %)</p>
+      <p><span>08:05</span>Centre Urbain Nord, 5 min à pied</p>
+      <p><span>08:10</span>INSAT, marge de 20 min avant le cours</p>
+    </div></div>
+    <div class="card"><div class="row"><span>{{chart-column}}</span><div class="muted">Cette semaine, 2 jours avec une attente de plus de 25 min (mardi et jeudi). Conseil : partir 10 min plus tôt ces jours là.</div></div></div>
+    <button class="btn">{{message-square}} Recevoir aussi par SMS ou WhatsApp</button>
+  </div>
+  <div class="nav"><div data-go="home">{{house}}Arrêts</div><div data-go="report">{{megaphone}}Signaler</div><div data-go="planb">{{shuffle}}Plan B</div><div class="on" data-go="trip">{{clock}}Mon trajet</div></div>
+</div>
+<div class="cap"><b>04</b>Trajet habituel, mode hors ligne</div>
+</template>
+
+<template id="t-sms">
+<div class="fp">
+  <div class="scr">
+  &gt; SMS envoyé : <b>TAWA CUN</b><br>vers 8xxx (gratuit)<br><br>
+  TAWA 07:41<br>
+  Bus 28: vu Ariana Centre 07:38 (4 sign.), 6-10 min<br>
+  Bus 5D: pas d'info, theo. 08:05<br>
+  M2: PERTURBE Republique<br>
+  Plan B: Bus 41 + 9min a pied<br>
+  Repondre 1 = signaler passage
+  <div dir="rtl" style="margin-top:4px;font-family:'Geeza Pro',sans-serif">تاوا: الحافلة 28 بعد 6-10 دق</div>
+  </div>
+  <div class="keys"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>*</div><div>0</div><div>#</div></div>
+</div>
+<div class="cap"><b>05</b>Canal SMS pour téléphones simples</div>
+</template>
+
+<template id="t-poster">
+<div class="poster">
+  <div class="hd"><h2><span class="logo" style="background:#fff;color:#000">{{bus}}</span>Tawa <span style="font-family:'Geeza Pro',sans-serif;font-weight:500">وقتاش يجي ؟</span></h2><div style="font-size:12px;opacity:.75;margin-top:6px">Le bus arrive quand ? Demandez aux autres usagers.</div></div>
+  <div class="in">
+  <div style="font-size:13px;display:flex;align-items:center;gap:6px">{{map-pin}}<b>Centre Urbain Nord</b><span class="lang" style="margin-left:auto">CUN</span></div>
+  <div class="qr" id="qr"></div>
+  <div style="text-align:center;font-size:12px;color:var(--gray-900)">Scannez, aucune application à installer</div>
+  <div class="code">SMS TAWA CUN au 8xxx</div>
+  <div style="text-align:center;font-size:11px;color:var(--gray-900)">Gratuit, sans inscription, FR / عربي</div>
+  <table><tr><td>28</td><td>toutes les 20 min environ (théorique)</td></tr><tr><td>5D</td><td>toutes les 35 min environ (théorique)</td></tr><tr><td>M2</td><td>station à 600 m</td></tr></table>
+  </div>
+</div>
+<div class="cap"><b>06</b>Affiche d'arrêt avec QR et code SMS</div>
+</template>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const gal = params.get('g');
+  const app = document.getElementById('app');
+  const ids = ['home','report','planb','trip','sms','poster'];
+  function block(id){const d=document.createElement('div');d.appendChild(document.getElementById('t-'+id).content.cloneNode(true));return d;}
+  function qr(){const q=document.getElementById('qr');if(!q||q.childElementCount)return;let s=7;for(let i=0;i<441;i++){const r=Math.floor(i/21),c=i%21;const f=(r<7&&c<7)||(r<7&&c>13)||(r>13&&c<7);let on;if(f){const rr=r%14,cc=c%14;on=(rr==0||rr==6||cc==0||cc==6)||(rr>=2&&rr<=4&&cc>=2&&cc<=4);}else{s=(s*1103515245+12345)&0x7fffffff;on=(s>>16)&1;}const e=document.createElement('i');if(!on)e.className='w';q.appendChild(e);}}
+  if(gal){
+    const w=document.createElement('div');w.className='wrap';
+    (gal==='1'?['home','report','planb','trip']:['sms','poster']).forEach(id=>w.appendChild(block(id)));
+    app.appendChild(w); qr();
+  } else {
+    const s=document.createElement('div');s.className='single';
+    const tabs=document.createElement('div');tabs.className='tabs';
+    const labels={home:'Accueil',report:'Signaler',planb:'Plan B',trip:'Mon trajet',sms:'SMS',poster:'Affiche'};
+    const holder=document.createElement('div');
+    function show(id){holder.innerHTML='';holder.appendChild(block(id));qr();
+      tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+      holder.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>show(el.dataset.go));
+      holder.querySelectorAll('[data-toast]').forEach(el=>el.onclick=()=>{const t=holder.querySelector('.toast');t.style.display='flex';setTimeout(()=>t.style.display='none',2200);});}
+    ids.forEach(id=>{const b=document.createElement('button');b.textContent=labels[id];b.dataset.id=id;b.onclick=()=>show(id);tabs.appendChild(b);});
+    s.appendChild(tabs);s.appendChild(holder);app.appendChild(s);show('home');
+  }
+</script>
+</body>
+</html>
