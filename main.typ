@@ -693,7 +693,7 @@ Les notes les plus hautes concernent les volets *technique, social et environnem
   caption: [Business Model Canvas de Tawa (version finale)],
 )
 
-#apport[Le BMC a résolu la tension entre gratuité et viabilité par le modèle *B2B2C* : établissements et employeurs paient pour moins de retards et des données agrégées. Ses propositions de valeur reprennent le VPC, et ses partenaires clés couvrent les points faibles de la roue (données, SMS).]
+#apport[Le BMC répond à la tension entre gratuité et viabilité par le modèle *B2B2C* : établissements et employeurs paieraient pour moins de retards et des données agrégées, ce qu'une première licence devra confirmer. Ses propositions de valeur reprennent le VPC, et ses partenaires clés couvrent les points faibles de la roue (données, SMS).]
 #set page(flipped: false, margin: 2cm)
 
 == Carte des parties prenantes
