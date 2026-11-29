@@ -30,7 +30,7 @@
 
 Dans le Grand Tunis, l'usager du bus ou du métro ne sait pas quand son véhicule passera : l'offre de la Transtu a fortement baissé et l'information en temps réel n'existe pas encore. Il en résulte des attentes longues, des retards et un recours coûteux au taxi, d'abord pour ceux qui n'ont ni voiture, ni budget, ni connexion mobile.
 
-Par la démarche Design Thinking, nous avons conçu *Tawa* (« maintenant » en derja). Les usagers signalent en un geste le passage d'un bus ; fusionnés avec les horaires théoriques, ces signalements donnent une estimation en fourchette avec un indice de confiance. Le service est gratuit, accessible par application web, WhatsApp, SMS et affiche QR, et propose un plan B classé par surcoût. Le modèle B2B2C fait payer les établissements, les employeurs et les autorités.
+Par la démarche Design Thinking, nous avons conçu *Tawa*. Les usagers signalent en un geste le passage d'un bus ; fusionnés avec les horaires théoriques, ces signalements donnent une estimation en fourchette avec un indice de confiance. Le service est gratuit, accessible par application web, WhatsApp, SMS et affiche QR, et propose un plan B classé par surcoût. Le modèle B2B2C fait payer les établissements, les employeurs et les autorités.
 
 Le dossier présente les outils de la démarche, le prototype et ses tests, les indicateurs d'impact (ODD 10 et 11) et une ACV simplifiée : environ 0,25 kg CO#sub[2]e par usager et par an.
 
