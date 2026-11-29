@@ -9,6 +9,10 @@
 #let g2 = rgb("#e2e2e2") // rules
 #let g3 = rgb("#a3a3a3") // de-emphasised marks
 #let g4 = rgb("#5e5e5e") // secondary text
+#let accent = rgb("#1a56db") // Tawa and our choices
+#let accentbg = rgb("#eaf1fd")
+#let red = rgb("#c8312f") // problems and risks
+#let redbg = rgb("#fbeaea")
 
 #set document(title: "Tawa, pitch final GL5-G02 Sujet 2")
 #set text(font: "Geist", size: 14pt, fill: ink, lang: "fr")
@@ -22,7 +26,7 @@
 #let small(t) = text(size: 11.5pt, fill: g4, t)
 #let src(t) = text(size: 9pt, fill: g3, t)
 #let h3(t) = text(size: 15pt, weight: 600, t)
-#let num(t, size: 30pt) = text(size: size, weight: 600, tracking: -0.8pt, t)
+#let num(t, size: 30pt, c: ink) = text(size: size, weight: 600, tracking: -0.8pt, fill: c, t)
 
 // Plain table: grey header, hairlines between rows
 #let tbl(columns: auto, align: left, size: 11pt, inset: (x: 6pt, y: 6pt), header, ..cells) = {
@@ -45,7 +49,7 @@
 
 #let slide(section, title, body) = {
   pagebreak(weak: true)
-  text(size: 10.5pt, fill: g4, section)
+  text(size: 10.5pt, weight: 500, fill: accent, section)
   v(2pt)
   block(text(size: 25pt, weight: 600, tracking: -0.5pt, title))
   v(14pt)
@@ -99,10 +103,10 @@
 // 2. Problème
 #slide([1 · Problématique], [Le problème n'est pas d'attendre, c'est de ne pas savoir combien de temps])[
   #cols((1fr, 1fr, 1fr, 1fr),
-    [#num[350] \ #small[bus Transtu en service au plus bas, contre 1 157 dix ans plus tôt ; 750 programmés à la rentrée 2025] \ #src[D1 à D3]],
-    [#num[68 % → 28 %] \ #small[part des transports collectifs dans les déplacements du Grand Tunis, de 1977 à 2011] \ #src[D4]],
-    [#num[86 %] \ #small[des usagers du bus se disaient insatisfaits (enquête INC de 2013)] \ #src[D13]],
-    [#num[≈ 30 %] \ #small[des abonnements mobiles sans data 3G/4G (décembre 2024)] \ #src[D6]],
+    [#num(c: red)[350] \ #small[bus Transtu en service au plus bas, contre 1 157 dix ans plus tôt ; 750 programmés à la rentrée 2025] \ #src[D1 à D3]],
+    [#num(c: red)[68 % → 28 %] \ #small[part des transports collectifs dans les déplacements du Grand Tunis, de 1977 à 2011] \ #src[D4]],
+    [#num(c: red)[86 %] \ #small[des usagers du bus se disaient insatisfaits (enquête INC de 2013)] \ #src[D13]],
+    [#num(c: red)[≈ 30 %] \ #small[des abonnements mobiles sans data 3G/4G (décembre 2024)] \ #src[D6]],
   )
   #v(18pt)
   #rule
@@ -190,10 +194,10 @@
     [
       #align(center, cetz.canvas(length: 27pt, {
         import cetz.draw: *
-        rect((0, 5), (5, 10), fill: g1, stroke: none)
+        rect((0, 5), (5, 10), fill: accentbg, stroke: none)
         line((5, 0), (5, 10), stroke: 0.6pt + g2)
         line((0, 5), (10, 5), stroke: 0.6pt + g2)
-        content((2.5, 9.55), text(9pt, fill: g4)[Gains rapides])
+        content((2.5, 9.55), text(9pt, fill: accent)[Gains rapides])
         content((7.5, 9.55), text(9pt, fill: g4)[Projets majeurs])
         content((2.5, 0.45), text(9pt, fill: g4)[À considérer])
         content((7.5, 0.45), text(9pt, fill: g4)[À éviter])
@@ -202,7 +206,7 @@
         content((5, -0.5), text(10pt, fill: g4)[Effort])
         content((-0.5, 5), text(10pt, fill: g4)[Impact], angle: 90deg)
         let p(x, y, l, on) = {
-          circle((x, y), radius: 0.36, fill: if on { ink } else { white }, stroke: 0.8pt + if on { ink } else { g3 })
+          circle((x, y), radius: 0.36, fill: if on { accent } else { white }, stroke: 0.8pt + if on { accent } else { g3 })
           content((x, y), text(8.5pt, weight: 600, fill: if on { white } else { g4 }, l))
         }
         p(3.5, 8.6, "1", true); p(2.0, 6.0, "4", true); p(3.2, 7.2, "2", true); p(4.6, 8.0, "3", true)
@@ -229,7 +233,7 @@
         grid(columns: (150pt, 1fr, 28pt), column-gutter: 8pt, align: horizon,
           text(size: 11pt, fill: if val >= 250 { ink } else { g4 }, t),
           box(width: 100%, height: 12pt, {
-            place(box(width: 100% * val / 450, height: 12pt, fill: if val >= 250 { ink } else { g2 }))
+            place(box(width: 100% * val / 450, height: 12pt, fill: if val >= 250 { accent } else { g2 }))
             place(dx: 100% * 250 / 450, dy: -3pt, line(length: 18pt, angle: 90deg, stroke: (paint: g4, dash: "dashed", thickness: 0.8pt)))
           }),
           align(right, text(size: 11pt, weight: if val >= 250 { 600 } else { 400 }, str(val))),
@@ -240,7 +244,7 @@
     ],
     tbl(columns: (auto, 1fr), size: 12pt, inset: (x: 6pt, y: 9pt),
       ([Priorité], [Fonctionnalités]),
-      [*Must*], [Signalement en un geste, fourchette et niveau de confiance, SMS, affiche QR, anonymat par défaut],
+      text(fill: accent)[*Must*], [Signalement en un geste, fourchette et niveau de confiance, SMS, affiche QR, anonymat par défaut],
       [*Should*], [Plan B à budget constant, mode hors ligne, bot WhatsApp, français et arabe],
       [*Could*], [Alertes « mon trajet », score de fiabilité des contributeurs, tableau de bord, écran campus],
       [*Won't*], [Covoiturage payant, GPS embarqué, prédiction des retards, billettique],
@@ -282,7 +286,7 @@
         [Organisationnelle], [3/5], [continuité via PFE ou club],
         [Commerciale], [3/5], [trois entretiens acheteurs],
         [Juridique], [3/5], [déclaration INPDP, anonymisation],
-        [Données, partenariats], [*2/5*], [horaires Transtu, numéro court],
+        [Données, partenariats], text(fill: red)[*2/5*], [horaires Transtu, numéro court],
       )
       #v(6pt)
       #set text(size: 11.5pt)
@@ -381,7 +385,7 @@
   #let hl = (2, 4)
   #table(columns: (80pt,) + (1fr,) * 6, inset: (x: 6pt, y: 6pt), align: left + horizon,
     stroke: (x, y) => (top: if y == 0 { none } else { 0.5pt + g2 }),
-    fill: (x, y) => if x - 1 in hl { g1 },
+    fill: (x, y) => if x - 1 in hl { redbg },
     [], ..steps.enumerate().map(((i, s)) => text(weight: 600)[#(i + 1). #s]),
     small[Friction], ..fr.map(s => text(size: 11.5pt, s)),
     small[Avec Tawa], ..op.map(s => text(size: 11.5pt, s)),
@@ -392,18 +396,18 @@
     let xs = range(6).map(i => 4.9 + i * 6.05)
     let now = (-0.4, -1.0, -2.8, -3.6, -3.0, -3.2)
     let tw = (0.8, 0.5, 1.0, -0.9, 0.9, 1.5)
-    for i in hl { rect((xs.at(i) - 3.0, -4.2), (xs.at(i) + 3.0, 2.2), fill: g1, stroke: none) }
+    for i in hl { rect((xs.at(i) - 3.0, -4.2), (xs.at(i) + 3.0, 2.2), fill: redbg, stroke: none) }
     line((1.9, 0), (37.3, 0), stroke: 0.6pt + g2)
     content((1.7, 1.6), text(9.5pt, fill: g4)[gain], anchor: "east")
     content((1.7, -3.6), text(9.5pt, fill: g4)[douleur], anchor: "east")
-    line(..xs.zip(now), stroke: 2pt + ink)
-    line(..xs.zip(tw), stroke: (paint: g3, thickness: 2pt, dash: "dashed"))
+    line(..xs.zip(now), stroke: 2pt + red)
+    line(..xs.zip(tw), stroke: (paint: accent, thickness: 2pt, dash: "dashed"))
     for (i, x) in xs.enumerate() {
-      circle((x, now.at(i)), radius: 0.14, fill: ink, stroke: none)
-      circle((x, tw.at(i)), radius: 0.14, fill: g3, stroke: none)
+      circle((x, now.at(i)), radius: 0.14, fill: red, stroke: none)
+      circle((x, tw.at(i)), radius: 0.14, fill: accent, stroke: none)
     }
-    content((xs.at(5), -3.6), text(10pt, weight: 600)[aujourd'hui], anchor: "north")
-    content((xs.at(5), 1.9), text(10pt, fill: g4)[avec Tawa], anchor: "south")
+    content((xs.at(5), -3.6), text(10pt, weight: 600, fill: red)[aujourd'hui], anchor: "north")
+    content((xs.at(5), 1.9), text(10pt, weight: 600, fill: accent)[avec Tawa], anchor: "south")
   }))
 ]
 
@@ -413,14 +417,14 @@
   #grid(columns: (0.9fr, 1.2fr), column-gutter: 32pt,
     align(center, cetz.canvas(length: 33pt, {
       import cetz.draw: *
-      rect((4, 3.3), (8, 6.6), fill: g1, stroke: none)
+      rect((4, 3.3), (8, 6.6), fill: accentbg, stroke: none)
       line((0, 0), (8.3, 0), mark: (end: ">"), stroke: 0.8pt + g4)
       line((0, 0), (0, 6.9), mark: (end: ">"), stroke: 0.8pt + g4)
       content((4, -0.45), text(10pt, fill: g4)[accessible sans smartphone ni data])
       content((-0.4, 3.3), text(10pt, fill: g4)[fraîcheur de l'information], angle: 90deg)
       let pt(p, lab, on: false) = {
-        circle(p, radius: 0.16, fill: if on { ink } else { g3 }, stroke: none)
-        content((p.at(0) + 0.28, p.at(1)), text(10pt, weight: if on { 700 } else { 400 }, fill: if on { ink } else { g4 }, lab), anchor: "west")
+        circle(p, radius: 0.16, fill: if on { accent } else { g3 }, stroke: none)
+        content((p.at(0) + 0.28, p.at(1)), text(10pt, weight: if on { 700 } else { 400 }, fill: if on { accent } else { g4 }, lab), anchor: "west")
       }
       pt((0.9, 1.3), [Google Maps]); pt((1.3, 2.0), [Moovit]); pt((1.0, 0.6), [Wassalni])
       pt((3.0, 4.7), [App officielle (prévue)]); pt((1.6, 3.7), [Groupes WhatsApp])
@@ -435,7 +439,7 @@
         [Groupes WhatsApp], [parfois], [non], [oui], [non],
         [Demander à l'arrêt], [parfois], [oui], [oui], [non],
         [Taxi, Bolt, Yassir], [–], [partiel], [non], [oui],
-        [*Tawa*], [*oui*], [*oui*], [*oui*], [*oui*],
+        ..([*Tawa*], [*oui*], [*oui*], [*oui*], [*oui*]).map(c => table.cell(fill: accentbg, text(fill: accent, c))),
       )
       #v(6pt)
       #src[Sources D7 à D9.]
@@ -525,18 +529,18 @@
         line((0, 0), (14, 0), stroke: 0.8pt + g4)
         for i in range(3) {
           let x = 1 + i * 4.6
-          rect((x, 0), (x + 1.4, rev.at(i) * sc), fill: ink, stroke: none)
+          rect((x, 0), (x + 1.4, rev.at(i) * sc), fill: accent, stroke: none)
           rect((x + 1.6, 0), (x + 3.0, cost.at(i) * sc), fill: g3, stroke: none)
           content((x + 0.7, rev.at(i) * sc + 0.35), text(9.5pt, str(rev.at(i))))
           content((x + 2.3, cost.at(i) * sc + 0.35), text(9.5pt, fill: g4, str(cost.at(i))))
           content((x + 1.5, -0.95), align(center, text(9.5pt, fill: g4, yrs.at(i))))
           let r = rev.at(i) - cost.at(i)
-          content((x + 1.5, -2.1), text(11pt, weight: 600, (if r >= 0 { "+" } else { "−" }) + str(calc.abs(r))))
+          content((x + 1.5, -2.1), text(11pt, weight: 600, fill: if r >= 0 { ink } else { red }, (if r >= 0 { "+" } else { "−" }) + str(calc.abs(r))))
         }
       }))
       #v(4pt)
       #grid(columns: (auto, auto), column-gutter: 16pt,
-        [#box(width: 9pt, height: 9pt, fill: ink) #small[revenus]], [#box(width: 9pt, height: 9pt, fill: g3) #small[coûts, salaires compris]])
+        [#box(width: 9pt, height: 9pt, fill: accent) #small[revenus]], [#box(width: 9pt, height: 9pt, fill: g3) #small[coûts, salaires compris]])
       #v(4pt)
       Année 3 : les subventions s'arrêtent et deux salaires s'ajoutent. Il faut un contrat avec l'opérateur ou une autorité, ou davantage d'employeurs.
     ],
@@ -546,7 +550,7 @@
 // =====================================================================
 // 15. USP et innovation
 #slide([5 · Proposition de valeur], [USP : une estimation issue des usagers, disponible même par SMS])[
-  #block(inset: (left: 14pt, y: 2pt), stroke: (left: 2pt + ink), text(size: 15pt)[
+  #block(inset: (left: 14pt, y: 2pt), stroke: (left: 3pt + accent), text(size: 15pt)[
     *Pour* les pendulaires du Grand Tunis *qui* perdent du temps et de l'argent à cause de bus imprévisibles, *Tawa* estime l'arrivée du prochain bus à partir des signalements des autres usagers, consultable aussi par SMS, et propose une alternative sans surcoût, *contrairement aux* applications de navigation, qui exigent un smartphone avec data et s'appuient sur des horaires théoriques.])
   #v(16pt)
   #cols((1fr, 1fr, 1fr, 1fr),
@@ -658,7 +662,7 @@
       #align(center, cetz.canvas(length: 23pt, {
         import cetz.draw: *
         let bx(p, w, h, t, strong: false) = {
-          rect(p, (p.at(0) + w, p.at(1) + h), fill: if strong { ink } else { white }, stroke: 0.8pt + if strong { ink } else { g3 })
+          rect(p, (p.at(0) + w, p.at(1) + h), fill: if strong { accent } else { white }, stroke: 0.8pt + if strong { accent } else { g3 })
           content((p.at(0) + w / 2, p.at(1) + h / 2), align(center, text(10pt, fill: if strong { white } else { ink }, t)))
         }
         bx((0, 4.4), 5.4, 1.5, [*Signalements* \ web, WhatsApp, SMS])
@@ -694,7 +698,7 @@
   #cols((1fr, 1fr, 1fr, 1fr),
     [#num[4 sur 4] \ #small[ont trouvé le prochain bus (T1), en 16 s en moyenne]],
     [#num[3,2 / 5] \ #small[confiance dans l'heure exacte de la version 0]],
-    [#num[1 échec] \ #small[sur T4 : le plan B proposait d'abord un taxi]],
+    [#num(c: red)[1 échec] \ #small[sur T4 : le plan B proposait d'abord un taxi]],
     [#num[avec aide] \ #small[T3 : SMS compris par l'usager peu connecté, mais en arabe ce serait mieux]],
   )
   #v(16pt)
@@ -727,7 +731,7 @@
       #for (t, val) in (("Smartphone (part allouée)", 0.155), ("Serveur", 0.085), ("SMS (majorant)", 0.022), ("Réseau mobile", 0.021), ("Affiches", 0.003)) {
         grid(columns: (160pt, 1fr, 40pt), column-gutter: 8pt, align: horizon,
           text(size: 11.5pt, t),
-          box(width: 100%, height: 11pt, box(width: 100% * val / 0.16, height: 11pt, fill: ink)),
+          box(width: 100%, height: 11pt, box(width: 100% * val / 0.16, height: 11pt, fill: if val > 0.1 { accent } else { accent.lighten(40%) })),
           align(right, text(size: 11.5pt, str(val).replace(".", ","))))
         v(3pt)
       }
@@ -736,7 +740,7 @@
     [
       #grid(columns: (1fr, 1fr), column-gutter: 14pt,
         [#num[0,29 kg] \ #small[émis, estimé]],
-        [#num[≈ 4 kg] \ #small[évités si 5 trajets en taxi de 8 km sont faits en bus, supposé]],
+        [#num(c: accent)[≈ 4 kg] \ #small[évités si 5 trajets en taxi de 8 km sont faits en bus, supposé]],
       )
       #v(8pt)
       #set text(size: 11.5pt)
@@ -785,7 +789,7 @@
       #align(center, cetz.canvas(length: 26pt, {
         import cetz.draw: *
         for r in range(3) { for c in range(3) {
-          let f = if r + c >= 3 { g3.lighten(30%) } else if r + c == 2 { g2 } else { g1 }
+          let f = if r + c >= 3 { rgb("#f3cfcd") } else if r + c == 2 { redbg } else { g1 }
           rect((c * 3, r * 2.4), (c * 3 + 3, r * 2.4 + 2.4), fill: f, stroke: 1.5pt + white)
         } }
         for (i, t) in ("faible", "moyen", "élevé").enumerate() {
@@ -822,7 +826,7 @@
   )
   #grid(columns: (1fr,) * 6, column-gutter: 12pt,
     ..ms.enumerate().map(((i, (d, l, k, r))) => block(width: 100%, height: 200pt, inset: (top: 10pt),
-      stroke: (top: if i == 1 { 3pt + ink } else { 1pt + g3 }))[
+      stroke: (top: if i == 1 { 3pt + accent } else { 1pt + g3 }))[
       #small(d)
       #v(4pt)
       #text(size: 14pt, l)
