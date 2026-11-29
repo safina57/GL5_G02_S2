@@ -9,7 +9,6 @@
   "Ala Eddine Zaouali", "Adem Saidi",
 )
 #let coordinateur = "Youssef Sghairi"
-#let lien-proto = "https://claude.ai/artifact/5tShGJH92SjtTuF1BKXW5t"
 #let illus = text(fill: muted, style: "italic")[(données illustratives)]
 
 #show: report.with(
@@ -740,8 +739,6 @@ Le prototype vérifie l'hypothèse la plus risquée : _un usager décide-t-il (a
     - Trajet habituel, mode hors ligne, régularité hebdomadaire
     - Réponse SMS de moins de 160 caractères, en français et en arabe
     - Affiche bilingue : QR, code SMS, horaires théoriques
-
-    *Démonstration :* #link(lien-proto)
 
     Interface conçue selon le langage visuel Geist (Vercel) : typographie Geist, contrastes noir et blanc, bordures fines et icônes Lucide. Les lignes, horaires, prix et noms affichés sont fictifs.
   ],
