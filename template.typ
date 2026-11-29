@@ -85,7 +85,9 @@
   #text(size: 16pt)[#kind]
   #v(0.7cm)
   #line(length: 100%, stroke: 1pt)
-  #v(0.2cm)
+  #v(0.4cm)
+  #image("assets/logo/tawa-wordmark.png", height: 1.5cm)
+  #v(0.1cm)
   #block(text(size: 24pt, weight: "bold", title))
   #v(0.1cm)
   #block(text(size: 13pt, subtitle))
@@ -127,7 +129,7 @@
     footer: context align(center, counter(page).display()),
   )
   set heading(numbering: "1.1.1")
-  show heading: set text(weight: "bold")
+  show heading: set text(weight: "bold", hyphenate: false)
   show heading.where(level: 1): it => {
     pagebreak(weak: true)
     set text(size: 20pt)

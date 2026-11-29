@@ -31,8 +31,7 @@
   .status{height:28px;font:500 11px var(--mono);display:flex;justify-content:space-between;align-items:center;padding:0 20px;background:var(--bg-200)}
   .top{background:var(--bg-200);padding:8px 16px 14px;border-bottom:1px solid var(--gray-400)}
   .brand{display:flex;align-items:center;gap:8px}
-  .logo{width:22px;height:22px;border-radius:6px;background:var(--gray-1000);color:#fff;display:flex;align-items:center;justify-content:center}
-  .logo svg{width:13px;height:13px}
+  .logo{width:24px;height:24px;flex:none;display:block}
   .top h1{font-size:17px;font-weight:600;letter-spacing:-.02em}
   .top .sub{font-size:12px;color:var(--gray-900);margin-top:6px;display:flex;align-items:center;gap:5px}
   .lang{margin-left:auto;font:500 11px var(--mono);border:1px solid var(--gray-400);border-radius:6px;padding:3px 7px;color:var(--gray-900)}
@@ -67,12 +66,12 @@
   .foot{font:400 11px var(--mono);color:var(--gray-600);text-align:center;padding:8px}
   .toast{position:absolute;left:14px;right:14px;bottom:70px;background:var(--gray-1000);color:#fff;border-radius:10px;padding:11px 12px;font-size:13px;display:none;align-items:center;gap:8px}
   /* feature phone */
-  .fp{width:250px;height:560px;background:#1f1f1f;border-radius:40px 40px 30px 30px;padding:26px 18px;box-shadow:0 16px 40px rgba(0,0,0,.18)}
-  .fp .scr{background:#d7dfcf;height:300px;border-radius:6px;padding:10px;font:12px var(--mono);color:#1c2a12;line-height:1.4;border:4px solid #0f0f0f}
+  .fp{width:250px;height:610px;background:#1f1f1f;border-radius:40px 40px 30px 30px;padding:26px 18px;box-shadow:0 16px 40px rgba(0,0,0,.18)}
+  .fp .scr{background:#d7dfcf;height:350px;border-radius:6px;padding:10px;font:12px var(--mono);color:#1c2a12;line-height:1.4;border:4px solid #0f0f0f}
   .fp .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
   .fp .keys div{background:#3a3a3a;color:#eee;border-radius:12px;height:38px;display:flex;align-items:center;justify-content:center;font:500 15px var(--mono)}
   /* poster */
-  .poster{width:300px;height:560px;background:#fff;border:1px solid var(--gray-400);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 16px 40px rgba(0,0,0,.08)}
+  .poster{width:300px;height:610px;background:#fff;border:1px solid var(--gray-400);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 16px 40px rgba(0,0,0,.08)}
   .poster .hd{background:var(--gray-1000);color:#fff;padding:16px 18px}
   .poster .hd h2{font-size:22px;font-weight:600;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
   .poster .in{padding:14px 18px;display:flex;flex-direction:column;gap:10px}
@@ -96,12 +95,12 @@
 <div class="phone">
   <div class="status"><span>07:38</span><span>4G 62%</span></div>
   <div class="top">
-    <div class="brand"><div class="logo"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 6v6" /> <path d="M15 6v6" /> <path d="M2 12h19.6" /> <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" /> <circle cx="7" cy="18" r="2" /> <path d="M9 18h5" /> <circle cx="16" cy="18" r="2" /> </svg></div><h1>Tawa</h1><span class="lang">FR / عربي</span></div>
-    <div class="sub"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg> Arrêt favori : Centre Urbain Nord (INSAT)</div>
+    <div class="brand"><img class="logo" src="../assets/logo/tawa-app-icon.png" alt="Tawa"><h1>Tawa</h1><span class="lang">FR / عربي</span></div>
+    <div class="sub"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg> Arrêt favori : Ariana Centre, direction INSAT</div>
   </div>
   <div class="body">
     <div class="label">Prochains passages estimés</div>
-    <div class="card"><div class="row"><div class="line">28</div><div><div class="eta">6 à 10 min</div><div class="muted">Vu à Ariana Centre il y a 3 min</div><span class="badge b-ok"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg> Fiable, 4 signalements</span></div></div></div>
+    <div class="card"><div class="row"><div class="line">28</div><div><div class="eta">6 à 10 min</div><div class="muted">Vu 3 arrêts avant, il y a 3 min</div><span class="badge b-ok"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg> Fiable, 4 signalements</span></div></div></div>
     <div class="card"><div class="row"><div class="line">5D</div><div><div class="eta">env. 25 min</div><div class="muted">Horaire théorique seulement</div><span class="badge b-mid"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /> </svg> Incertain, 0 signalement</span></div></div></div>
     <div class="card"><div class="row"><div class="line">M2</div><div><div class="eta">Perturbé</div><div class="muted">Rame arrêtée à République, il y a 7 min</div><span class="badge b-low"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Alerte, 3 usagers</span></div></div></div>
     <button class="btn primary" data-go="report"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m3 11 18-5v12L3 14v-3z" /> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /> </svg> Je vois un bus ou un métro</button>
@@ -117,8 +116,8 @@
 <div class="phone">
   <div class="status"><span>07:41</span><span>4G 61%</span></div>
   <div class="top">
-    <div class="brand"><div class="logo"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 6v6" /> <path d="M15 6v6" /> <path d="M2 12h19.6" /> <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" /> <circle cx="7" cy="18" r="2" /> <path d="M9 18h5" /> <circle cx="16" cy="18" r="2" /> </svg></div><h1>Signaler en un geste</h1></div>
-    <div class="sub"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg> Centre Urbain Nord, sans compte</div>
+    <div class="brand"><img class="logo" src="../assets/logo/tawa-app-icon.png" alt="Tawa"><h1>Signaler en un geste</h1></div>
+    <div class="sub"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg> Ariana Centre, sans compte</div>
   </div>
   <div class="body">
     <button class="btn big" data-toast><span class="ic"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 6v6" /> <path d="M15 6v6" /> <path d="M2 12h19.6" /> <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" /> <circle cx="7" cy="18" r="2" /> <path d="M9 18h5" /> <circle cx="16" cy="18" r="2" /> </svg></span>Le 28 passe ici maintenant</button>
@@ -138,13 +137,13 @@
 <div class="phone">
   <div class="status"><span>07:52</span><span>3G 58%</span></div>
   <div class="top">
-    <div class="brand"><div class="logo"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 6v6" /> <path d="M15 6v6" /> <path d="M2 12h19.6" /> <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" /> <circle cx="7" cy="18" r="2" /> <path d="M9 18h5" /> <circle cx="16" cy="18" r="2" /> </svg></div><h1>Plan B</h1></div>
+    <div class="brand"><img class="logo" src="../assets/logo/tawa-app-icon.png" alt="Tawa"><h1>Plan B</h1></div>
     <div class="sub"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="6" cy="19" r="3" /> <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /> <circle cx="18" cy="5" r="3" /> </svg> INSAT avant 08:30, budget habituel</div>
   </div>
   <div class="body">
-    <div class="note n-amber"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /> </svg><span>Attente du 28 supérieure à 20 min et M2 perturbé. Alternatives triées par surcoût :</span></div>
+    <div class="note n-amber"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /> </svg><span>Prochain 28 estimé dans plus de 20 min. Alternatives triées par surcoût, puis par heure d'arrivée :</span></div>
     <div class="card opt"><div class="row"><div class="line">41</div><div style="flex:1"><b style="font-weight:600">Bus 41 et 9 min à pied</b><div class="muted">Arrivée estimée 08:21, confiance moyenne</div></div><div class="price p0">+0 DT</div></div></div>
-    <div class="card opt"><div class="row"><div class="line"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </svg></div><div style="flex:1"><b style="font-weight:600">Covoiturage étudiant</b><div class="muted">Départ d'Ariana à 07:58, 2 places, comptes campus vérifiés</div></div><div class="price p0">1 DT</div></div></div>
+    <div class="card opt"><div class="row"><div class="line">28</div><div style="flex:1"><b style="font-weight:600">Attendre le 28</b><div class="muted">Arrivée estimée 08:40 à 08:50, confiance faible</div></div><div class="price p0">+0 DT</div></div></div>
     <div class="card opt"><div class="row"><div class="line"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 2h4" /> <path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8" /> <path d="M7 14h.01" /> <path d="M17 14h.01" /> <rect width="18" height="8" x="3" y="10" rx="2" /> <path d="M5 18v2" /> <path d="M19 18v2" /> </svg></div><div style="flex:1"><b style="font-weight:600">Taxi collectif</b><div class="muted">Station à 4 min, départ quand il est plein</div></div><div class="price p1">+1,5 DT</div></div></div>
     <button class="btn" data-go="trip"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /> <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /> </svg> Me prévenir si le 28 est signalé</button>
     <p class="foot">Prix et horaires fictifs</p>
@@ -158,7 +157,7 @@
 <div class="phone">
   <div class="status"><span>07:30</span><span>Hors ligne</span></div>
   <div class="top">
-    <div class="brand"><div class="logo"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 6v6" /> <path d="M15 6v6" /> <path d="M2 12h19.6" /> <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" /> <circle cx="7" cy="18" r="2" /> <path d="M9 18h5" /> <circle cx="16" cy="18" r="2" /> </svg></div><h1>Mon trajet habituel</h1></div>
+    <div class="brand"><img class="logo" src="../assets/logo/tawa-app-icon.png" alt="Tawa"><h1>Mon trajet habituel</h1></div>
     <div class="sub"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="6" cy="19" r="3" /> <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /> <circle cx="18" cy="5" r="3" /> </svg> Ariana vers INSAT, lundi au vendredi</div>
   </div>
   <div class="body">
@@ -169,7 +168,7 @@
       <p><span>08:05</span>Centre Urbain Nord, 5 min à pied</p>
       <p><span>08:10</span>INSAT, marge de 20 min avant le cours</p>
     </div></div>
-    <div class="card"><div class="row"><span><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /> </svg></span><div class="muted">Cette semaine, 2 jours avec une attente de plus de 25 min (mardi et jeudi). Conseil : partir 10 min plus tôt ces jours là.</div></div></div>
+    <div class="card"><div class="row"><span><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /> </svg></span><div class="muted">Cette semaine, 2 jours avec une attente de plus de 25 min (mardi et jeudi). Conseil : partir 10 min plus tôt ces jours-là.</div></div></div>
     <button class="btn"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /> </svg> Recevoir aussi par SMS ou WhatsApp</button>
   </div>
   <div class="nav"><div data-go="home"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg>Arrêts</div><div data-go="report"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m3 11 18-5v12L3 14v-3z" /> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /> </svg>Signaler</div><div data-go="planb"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22" /> <path d="m18 2 4 4-4 4" /> <path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2" /> <path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8" /> <path d="m18 14 4 4-4 4" /> </svg>Plan B</div><div class="on" data-go="trip"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /> </svg>Mon trajet</div></div>
@@ -181,22 +180,23 @@
 <div class="fp">
   <div class="scr">
   &gt; SMS envoyé : <b>TAWA CUN</b><br>vers 8xxx (gratuit)<br><br>
-  TAWA 07:41<br>
-  Bus 28: vu Ariana Centre 07:38 (4 sign.), 6-10 min<br>
-  Bus 5D: pas d'info, theo. 08:05<br>
-  M2: PERTURBE Republique<br>
-  Plan B: Bus 41 + 9min a pied<br>
-  Repondre 1 = signaler passage
-  <div dir="rtl" style="margin-top:4px;font-family:'Geeza Pro',sans-serif">تاوا: الحافلة 28 بعد 6-10 دق</div>
+  TAWA CUN 07:41<br>
+  28: 6-10 min (vu 3 arrets avant)<br>
+  5D: theorique 08:05<br>
+  M2: perturbe<br>
+  Plan B: bus 41 + 9 min a pied<br>
+  Repondre 1 si un bus passe<br><br>
+  &gt; Version arabe : TAWA CUN AR<br>
+  <div dir="rtl" style="margin-top:2px;font-family:'Noto Sans Arabic','Geeza Pro',sans-serif">تاوا CUN: الحافلة 28 بعد 6-10 دق. 5D حوالي 08:05. المترو 2 معطل</div>
   </div>
   <div class="keys"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>*</div><div>0</div><div>#</div></div>
 </div>
-<div class="cap"><b>05</b>Canal SMS pour téléphones simples</div>
+<div class="cap"><b>05</b>SMS : 160 caractères max. en français, 70 en arabe</div>
 </template>
 
 <template id="t-poster">
 <div class="poster">
-  <div class="hd"><h2><span class="logo" style="background:#fff;color:#000"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 6v6" /> <path d="M15 6v6" /> <path d="M2 12h19.6" /> <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" /> <circle cx="7" cy="18" r="2" /> <path d="M9 18h5" /> <circle cx="16" cy="18" r="2" /> </svg></span>Tawa <span style="font-family:'Geeza Pro',sans-serif;font-weight:500">وقتاش يجي ؟</span></h2><div style="font-size:12px;opacity:.75;margin-top:6px">Le bus arrive quand ? Demandez aux autres usagers.</div></div>
+  <div class="hd"><h2><img src="../assets/logo/tawa-mark-white.png" alt="" style="width:30px;height:30px">Tawa <span style="font-family:'Geeza Pro',sans-serif;font-weight:500">وقتاش يجي ؟</span></h2><div style="font-size:12px;opacity:.75;margin-top:6px">Prochains passages, d'après les signalements des usagers.</div></div>
   <div class="in">
   <div style="font-size:13px;display:flex;align-items:center;gap:6px"><svg class="i" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg><b>Centre Urbain Nord</b><span class="lang" style="margin-left:auto">CUN</span></div>
   <div class="qr" id="qr"></div>
