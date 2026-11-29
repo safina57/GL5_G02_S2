@@ -922,19 +922,19 @@ Synthèse : T1 réussie par les quatre participants concernés (16 secondes en m
 = Tableau des contributions individuelles
 Coordinateur : *#coordinateur*. Chaque membre a pris en charge un volet du projet et participé aux décisions collectives.
 #tab([Tableau des contributions],
-  btable(columns: (1.4fr, 1fr, auto, auto, 1.2fr),
-    ([Tâche], [Responsable], [Échéance], [Avancement], [Preuve]),
-    [Coordination, planning, cohérence du dossier], [Youssef Sghairi], [29/11/2026], [Terminé], [Comptes rendus, dossier final],
-    [Prototype : maquette, SMS, affiche], [Mohamed Amine Haouas], [22/11/2026], [Terminé], [Chapitre 12, lien de démonstration],
-    [Enquête : guide, entretiens], [Mohamed Yassine Taieb], [08/11/2026], [Terminé], [Chapitre 3, annexe A],
-    [Observation terrain, synthèse des insights], [Adem Saidi], [10/11/2026], [Terminé], [Chapitre 3],
-    [Carte d'empathie, personas], [Mohamed Yassine Taieb], [12/11/2026], [Terminé], [Chapitre 4],
-    [Parcours utilisateur, storyboard, POV, HMW], [Youssef Aridhi], [15/11/2026], [Terminé], [Chapitres 5 et 7],
-    [Animation de l'idéation, priorisation], [Youssef Aridhi], [18/11/2026], [Terminé], [Chapitre 8],
-    [Benchmark, positionnement, USP], [Youssef Sghairi], [15/11/2026], [Terminé], [Chapitre 6, annexe D],
-    [Roue de faisabilité, VPC, BMC, finances], [Oussema Kraiem], [22/11/2026], [Terminé], [Chapitres 9 à 11],
-    [Tests utilisateurs, six chapeaux], [Kacem Mathlouthi], [25/11/2026], [Terminé], [Chapitre 13, annexe B],
-    [KPIs, risques, ACV], [Ala Eddine Zaouali], [27/11/2026], [Terminé], [Chapitres 14 et 15, annexe C],
+  btable(columns: (1.6fr, 1fr),
+    ([Tâche], [Responsable]),
+    [Coordination, planning, cohérence du dossier], [Youssef Sghairi],
+    [Prototype : maquette, SMS, affiche], [Mohamed Amine Haouas],
+    [Enquête : guide, entretiens], [Mohamed Yassine Taieb],
+    [Observation terrain, synthèse des insights], [Adem Saidi],
+    [Carte d'empathie, personas], [Mohamed Yassine Taieb],
+    [Parcours utilisateur, storyboard, POV, HMW], [Youssef Aridhi],
+    [Animation de l'idéation, priorisation], [Youssef Aridhi],
+    [Benchmark, positionnement, USP], [Youssef Sghairi],
+    [Roue de faisabilité, VPC, BMC, finances], [Oussema Kraiem],
+    [Tests utilisateurs, six chapeaux], [Kacem Mathlouthi],
+    [KPIs, risques, ACV], [Ala Eddine Zaouali],
   ))
 
 // =====================================================================
