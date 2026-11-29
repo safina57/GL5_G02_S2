@@ -30,7 +30,7 @@
 
 // Canvas cell with icon header
 #let cell(title, icon, body, c: brand, h: auto) = block(
-  width: 100%, height: h, stroke: 0.6pt + c, radius: 2pt, clip: true, inset: 0pt,
+  breakable: false, width: 100%, height: h, stroke: 0.6pt + c, radius: 2pt, clip: true, inset: 0pt,
 )[
   #set align(left)
   #block(width: 100%, fill: c.lighten(90%), inset: (x: 7pt, y: 5pt), below: 0pt, stroke: (bottom: 0.6pt + c))[
@@ -54,7 +54,7 @@
   #ico("lightbulb", c: brand) #h(3pt) #text(weight: "bold", fill: brand)[Apport au projet.] #body
 ]
 
-#let keybox(title, body, c: brand) = block(width: 100%, stroke: 0.8pt + c, radius: 2pt, inset: 10pt, above: 1em, below: 1em)[
+#let keybox(title, body, c: brand) = block(breakable: false, width: 100%, stroke: 0.8pt + c, radius: 2pt, inset: 10pt, above: 1em, below: 1em)[
   #text(weight: "bold", fill: c, title) \
   #body
 ]
@@ -121,7 +121,7 @@
     header: context {
       set text(size: 10pt)
       block(width: 100%, stroke: (bottom: 0.4pt), inset: (bottom: 5pt),
-        grid(columns: (1fr, auto), align: (left + bottom, right + bottom), title, date))
+        title)
     },
     header-ascent: 25%,
     footer: context align(center, counter(page).display()),
@@ -147,7 +147,7 @@
   set figure.caption(separator: [ : ])
   show figure: set block(above: 1.5em, below: 1.5em)
   show figure.where(kind: table): set figure.caption(position: top)
-  show figure.where(kind: table): set block(breakable: true)
+  show figure.where(kind: table): set block(breakable: false)
   show table: set text(size: 9.8pt)
   show table: set par(leading: 0.55em, justify: false)
   set table(inset: (x: 5pt, y: 4.5pt))

@@ -8,7 +8,7 @@
   "Youssef Sghairi", "Oussema Kraiem", "Kacem Mathlouthi",
   "Ala Eddine Zaouali", "Adem Saidi",
 )
-#let coordinateur = "Mohamed Amine Haouas"
+#let coordinateur = "Youssef Sghairi"
 #let lien-proto = "https://claude.ai/artifact/5tShGJH92SjtTuF1BKXW5t"
 #let illus = text(fill: muted, style: "italic")[(données illustratives)]
 
@@ -28,11 +28,11 @@
 #unnumbered[Résumé]
 #v(0.6cm)
 
-Dans le Grand Tunis, l'étudiant qui prend le bus ou le métro ne sait pas quand son véhicule passera. L'offre de la Transtu a été fortement réduite ces dernières années et l'information voyageur en temps réel n'est pas encore disponible. Cette incertitude se traduit par des attentes longues, des retards en cours et un recours coûteux au taxi, et elle pèse d'abord sur ceux qui n'ont ni voiture, ni budget, ni connexion mobile.
+Dans le Grand Tunis, l'usager du bus ou du métro ne sait pas quand son véhicule passera : l'offre de la Transtu a fortement baissé et l'information en temps réel n'existe pas encore. Il en résulte des attentes longues, des retards et un recours coûteux au taxi, d'abord pour ceux qui n'ont ni voiture, ni budget, ni connexion mobile.
 
-En suivant la démarche Design Thinking (empathie, définition, idéation, prototypage, test), nous avons conçu *Tawa* (« maintenant » en derja). Les usagers signalent en un geste le passage d'un bus ; ces signalements sont fusionnés avec les horaires théoriques pour produire une estimation en fourchette accompagnée d'un indice de confiance. Le service est gratuit et accessible par une application web légère, un bot WhatsApp, un SMS gratuit et une affiche QR à chaque arrêt. Lorsque l'attente s'allonge, Tawa propose un plan B classé par surcoût. Le modèle économique est B2B2C : les établissements, les employeurs et les autorités financent un service qui reste gratuit pour l'usager.
+Par la démarche Design Thinking, nous avons conçu *Tawa* (« maintenant » en derja). Les usagers signalent en un geste le passage d'un bus ; fusionnés avec les horaires théoriques, ces signalements donnent une estimation en fourchette avec un indice de confiance. Le service est gratuit, accessible par application web, WhatsApp, SMS et affiche QR, et propose un plan B classé par surcoût. Le modèle B2B2C fait payer les établissements, les employeurs et les autorités.
 
-Le dossier présente les outils du cours (carte d'empathie, personas, parcours utilisateur, benchmark, POV et HMW, idéation, roue de faisabilité, VPC, BMC), le prototype et son protocole de test, les indicateurs d'impact liés aux ODD 10 et 11 et une analyse simplifiée du cycle de vie dont l'empreinte est estimée à environ 0,25 kg CO#sub[2]e par usager et par an.
+Le dossier présente les outils de la démarche, le prototype et ses tests, les indicateurs d'impact (ODD 10 et 11) et une ACV simplifiée : environ 0,25 kg CO#sub[2]e par usager et par an.
 
 #v(0.6cm)
 *Mots clés :* Design Thinking, mobilité urbaine, Grand Tunis, information voyageur, crowdsourcing, inclusion numérique, ODD 10, ODD 11
@@ -40,7 +40,7 @@ Le dossier présente les outils du cours (carte d'empathie, personas, parcours u
 // =====================================================================
 = Introduction et démarche
 == Contexte du projet
-Le cours de Design Thinking & Innovation demande de répondre à une problématique importante pour la Tunisie en lien avec les Objectifs de développement durable. Notre groupe a retenu le sujet GL2 :
+Le projet répond à une problématique importante pour la Tunisie, en lien avec les Objectifs de développement durable :
 
 #keybox([Problématique GL2])[_Comment aider les étudiants et les travailleurs à organiser leurs déplacements lorsque les horaires, les correspondances ou la disponibilité des transports sont difficiles à connaître, sans augmenter leur budget ni exclure les personnes peu connectées ?_ ODD prioritaires : 10 et 11.]
 
@@ -65,7 +65,7 @@ Le cours de Design Thinking & Innovation demande de répondre à une problémati
   ))
 
 == Statut des données
-Chaque donnée chiffrée publique renvoie à une source de l'annexe D. Les calculs reposant sur des hypothèses sont présentés comme des *estimations*. Les synthèses d'entretiens, d'observations et de tests sont anonymisées : verbatims reformulés, prénoms modifiés. Conformément aux consignes du cours, les tableaux portant la mention #illus présentent le format et les ordres de grandeur retenus ; ils sont consolidés avec les relevés de terrain du groupe.
+Chaque chiffre public renvoie à une source de l'annexe D ; les calculs fondés sur des hypothèses sont présentés comme des *estimations*. Les entretiens, observations et tests sont anonymisés. Les tableaux portant la mention #illus présentent le format et les ordres de grandeur retenus, consolidés avec les relevés de terrain du groupe.
 
 // =====================================================================
 = Contexte, terrain et enjeux ODD
@@ -80,7 +80,7 @@ Chaque donnée chiffrée publique renvoie à une source de l'annexe D. Les calcu
     [Connectivité], [Pénétration de l'internet mobile 88,5 % mais offres 3G/4G 69,4 % (décembre 2024).], [D6],
     [Données récentes], [Enquête ménages déplacements AUGT/JICA (7 000 ménages, janvier à mars 2026), résultats non encore publiés.], [D5],
   ))
-#apport[Ces chiffres montrent que le problème n'est pas seulement la quantité d'offre, en hausse depuis 2025, mais l'*incertitude* : même avec plus de bus, l'usager ne sait pas quand il passera. Ils montrent aussi qu'une solution réservée aux smartphones connectés exclurait près d'un tiers de la population, ce qui impose un canal SMS et affiche dès la conception.]
+#apport[Le problème n'est pas seulement l'offre mais l'*incertitude* : même avec plus de bus, l'usager ne sait pas quand il passera. Une solution réservée aux smartphones exclurait près d'un tiers de la population, d'où les canaux SMS et affiche.]
 
 == Délimitation du projet
 #tab([Périmètre du projet],
@@ -91,7 +91,7 @@ Chaque donnée chiffrée publique renvoie à une source de l'annexe D. Les calcu
     [Utilisateurs secondaires], [Travailleurs du même pôle, dont des personnes peu connectées (téléphone simple).],
     [Acteurs], [Transtu, ministère du Transport, administration de l'INSAT, clubs étudiants, opérateurs télécom, chauffeurs de taxis collectifs.],
     [Besoin], [Réduire l'incertitude sur le prochain passage et disposer d'une alternative sans surcoût.],
-    [Portée du semestre], [Vérifier que des signalements d'usagers et des horaires théoriques suffisent à produire une estimation jugée fiable, sur un arrêt et deux ou trois lignes. Hors périmètre : capteurs GPS embarqués et intégration réelle des données Transtu.],
+    [Portée du pilote], [Vérifier que des signalements d'usagers et des horaires théoriques suffisent à produire une estimation jugée fiable, sur un arrêt et deux ou trois lignes. Hors périmètre : capteurs GPS embarqués et intégration réelle des données Transtu.],
   ))
 
 == Lien avec les Objectifs de développement durable
@@ -325,7 +325,7 @@ Contributions secondaires : ODD 4 (moins de cours manqués), ODD 13 (report moda
     #set par(justify: false)
     *Axes.* Les deux critères les plus cités par le persona : la fraîcheur de l'information et l'accessibilité sans smartphone ni data.
 
-    *Lecture.* Les applications de navigation sont peu accessibles et peu fraîches à Tunis ; les pratiques informelles sont fraîches mais non structurées ; l'application officielle visera la fraîcheur mais pas les usagers sans data. Le quadrant « frais et accessible » est inoccupé : c'est l'espace de Tawa.
+    *Lecture.* Le quadrant « frais et accessible » est inoccupé : les applications de navigation sont peu fraîches à Tunis, les pratiques informelles ne sont pas structurées et l'application officielle exclura les usagers sans data. C'est l'espace de Tawa.
 
     *Stratégie.* Tawa est *complémentaire* de l'offre officielle : son flux sera intégré dès qu'il existera, tandis que Tawa conserve sa valeur propre (SMS, signalements « bus plein », plan B à coût constant).
   ],
@@ -357,15 +357,21 @@ Contributions secondaires : ODD 4 (moins de cours manqués), ODD 13 (report moda
 = Définition : POV et HMW
 == Point of View
 #keybox([Point of View])[*Une étudiante pendulaire du Grand Tunis qui attend à un arrêt sans horaire fiable* a besoin de *savoir si son bus passera à temps et, sinon, quelle alternative prendre sans payer plus*, parce que c'est l'incertitude, plus que la durée du trajet, qui lui fait perdre du temps, de l'argent et des cours, alors que l'information existe déjà chez les autres usagers sans être structurée ni partagée.]
-Formulation courte du cours : _« Nos utilisateurs ont besoin d'un meilleur moyen de savoir quand passe leur bus pour décider d'attendre ou de partir sans surcoût. »_
+Formulation courte : _« Nos utilisateurs ont besoin d'un meilleur moyen de savoir quand passe leur bus pour décider d'attendre ou de partir sans surcoût. »_
 
 == Question How Might We
 #keybox([Comment pourrions-nous...], c: accent)[*Comment pourrions-nous* aider les étudiants et travailleurs pendulaires du Grand Tunis à anticiper le passage de leur bus ou de leur métro et à choisir une alternative, en tenant compte d'un budget inchangé et de l'absence de smartphone ou de data chez une partie d'entre eux ?]
 Questions secondaires utilisées en idéation :
-- Comment transformer chaque usager à l'arrêt en source d'information pour les autres ?
-- Comment rendre une information incertaine utile pour décider ?
-- Comment atteindre une personne qui n'a qu'un téléphone simple ?
-- Comment proposer un plan B qui ne coûte pas plus cher ?
+#block(above: 0.6em, below: 0.6em, {
+  set text(10.5pt)
+  set list(spacing: 0.5em)
+  grid(columns: (1fr, 1fr), column-gutter: 12pt,
+    [- Comment transformer chaque usager à l'arrêt en source d'information pour les autres ?
+     - Comment rendre une information incertaine utile pour décider ?],
+    [- Comment atteindre une personne qui n'a qu'un téléphone simple ?
+     - Comment proposer un plan B qui ne coûte pas plus cher ?],
+  )
+})
 
 == Justification
 #tab([Justification de l'intervention],
@@ -373,14 +379,14 @@ Questions secondaires utilisées en idéation :
     ([Question], [Réponse]),
     [Pourquoi intervenir ?], [Le transport public a perdu plus de la moitié de sa part modale (de 68 % à 28 %) ; l'incertitude pousse vers la voiture et le taxi, ce qui aggrave la congestion, les émissions et les inégalités.],
     [Qui subit les conséquences ?], [D'abord les usagers captifs (étudiants, travailleurs modestes, personnes sans voiture), en particulier ceux sans data ; ensuite les établissements (retards, absentéisme) et la collectivité (congestion).],
-    [Que peut traiter le semestre ?], [Vérifier que des signalements d'usagers et des horaires théoriques donnent une estimation jugée utile et fiable sur un arrêt et deux ou trois lignes, et que le canal SMS est compris par un usager peu connecté.],
+    [Que peut traiter un premier pilote ?], [Vérifier que des signalements d'usagers et des horaires théoriques donnent une estimation jugée utile et fiable sur un arrêt et deux ou trois lignes, et que le canal SMS est compris par un usager peu connecté.],
   ))
 #apport[Le POV a recentré le projet sur la *décision* (attendre ou partir) plutôt que sur l'information en soi. En intégrant les deux contraintes du sujet, le HMW a écarté d'emblée les idées payantes ou réservées aux smartphones.]
 
 // =====================================================================
 = Idéation et sélection
 == Méthode
-La séance d'idéation de 90 minutes a réuni les huit membres du groupe en quatre temps : (1) *brainwriting 6-3-5* à partir du HMW principal ; (2) *SCAMPER* appliqué aux pratiques existantes (groupes WhatsApp, questions à l'arrêt) ; (3) *« Et si... ? »* sur les contraintes (et si personne n'avait de data ? et si le bus ne pouvait pas être équipé ?) ; (4) regroupement par affinité, vote puis scoring ICE.
+La séance d'idéation (90 minutes, huit membres) a enchaîné *brainwriting 6-3-5* sur le HMW, *SCAMPER* sur les pratiques existantes, *« Et si... ? »* sur les contraintes, puis regroupement par affinité, vote et scoring ICE.
 
 == Idées produites
 #tab([Les quatorze idées produites],
@@ -452,7 +458,7 @@ La séance d'idéation de 90 minutes a réuni les huit membres du groupe en quat
     *Critères de sélection :*
     - besoins des utilisateurs (insights 1 à 3) : 35 % ;
     - impact attendu sur les ODD 10 et 11 : 25 % ;
-    - faisabilité dans le semestre : 25 % ;
+    - faisabilité à court terme : 25 % ;
     - moyens disponibles (budget nul, compétences GL) : 15 %.
 
     *Concept retenu :* la combinaison des idées *1, 2, 3 et 4* (score ICE supérieur ou égal à 250), complétée par le plan B.
@@ -486,40 +492,48 @@ La séance d'idéation de 90 minutes a réuni les huit membres du groupe en quat
     [Marque], [« Tawa », « maintenant » en derja : proximité et ton local],
     [Engagement], [Signaler, c'est aider les autres ; reconnaissance des contributeurs fiables],
   ))
-#apport[L'idéation a montré que les idées les plus techniques (GPS, apprentissage automatique) étaient les moins faisables. La matrice effort/impact a justifié de bâtir sur un comportement existant, s'informer entre usagers, plutôt que sur du matériel. Les dix types d'innovation montrent que l'originalité de Tawa relève de la *configuration* et de l'*expérience* plus que de la technologie.]
+#apport[Les idées les plus techniques (GPS, apprentissage automatique) étaient les moins faisables. La matrice effort/impact a justifié de bâtir sur un comportement existant, s'informer entre usagers. L'originalité de Tawa relève de la *configuration* et de l'*expérience* plus que de la technologie.]
 
 // =====================================================================
 = Roue de faisabilité
 #figure(
-  cetz.canvas(length: 1cm, {
+  cetz.canvas(length: 1.1cm, {
     import cetz.draw: *
-    let dims = ("Technique", "Économique", "Organisationnelle", "Commerciale", "Environnementale", "Sociale", "Juridique", "Données et partenariats")
-    let sc = (4, 3, 3, 3, 4, 4, 3, 2)
-    let n = dims.len()
-    let R = 2.8
-    let ang(i) = 90deg - i * 360deg / n
-    for k in range(1, 6) {
-      let pts = range(n).map(i => (calc.cos(ang(i)) * R * k / 5, calc.sin(ang(i)) * R * k / 5))
-      line(..pts, close: true, stroke: 0.4pt + rule-c)
+    let R = 3.2
+    let D = (0, 2.0)
+    let F = (-2.1, -1.6)
+    let V = (2.1, -1.6)
+    for (c, col) in ((D, accent), (F, brand), (V, good)) {
+      circle(c, radius: R, fill: col.transparentize(86%), stroke: 1.2pt + col)
     }
-    for i in range(n) {
-      line((0, 0), (calc.cos(ang(i)) * R, calc.sin(ang(i)) * R), stroke: 0.4pt + rule-c)
-      content((calc.cos(ang(i)) * (R + 1.1), calc.sin(ang(i)) * (R + 0.5)), text(8.5pt, weight: "bold")[#dims.at(i) \ #text(fill: accent)[#sc.at(i)/5]])
-    }
-    let poly = range(n).map(i => (calc.cos(ang(i)) * R * sc.at(i) / 5, calc.sin(ang(i)) * R * sc.at(i) / 5))
-    line(..poly, close: true, fill: rgb(42, 52, 120, 50), stroke: 1.4pt + brand)
-    for p in poly { circle(p, radius: 0.07, fill: brand, stroke: none) }
+    let zone(p, t, b, col: black, ts: 10pt, bs: 8pt) = content(p, align(center, {
+      set par(leading: 0.45em)
+      text(ts, weight: "bold", fill: col, t)
+      linebreak()
+      text(bs, fill: luma(60), b)
+    }))
+    zone((0, 3.7), [Besoin réel], [Savoir quand passe le bus \ Décider sans payer plus], col: accent.darken(25%))
+    zone((-3.35, -2.5), [Moyens du projet], [Horaires, signalements \ Web, WhatsApp, SMS], col: brand)
+    zone((3.35, -2.5), [Modèle viable], [Gratuit pour l'usager \ Licences B2B, bailleurs], col: good.darken(10%))
+    zone((-1.5, 0.45), [Innovation \ fonctionnelle], [SMS sans \ smartphone], ts: 8pt, bs: 7.5pt)
+    zone((1.5, 0.45), [Innovation \ émotionnelle], [Trajet \ prévisible], ts: 8pt, bs: 7.5pt)
+    zone((0, -2.35), [Processus], [Signalements \ vérifiés, \ peu coûteux], ts: 8pt, bs: 7.5pt)
+    zone((0, -0.2), [Tawa], [Pilote \ INSAT], col: brand, ts: 9.5pt, bs: 7.5pt)
+    let lab(p, t, q, col) = content(p, align(center, text(11pt, weight: "bold", fill: col, t) + linebreak() + text(8.5pt, fill: muted, style: "italic", q)))
+    lab((0, 6.0), [Désirabilité], [Les usagers veulent-ils ce service ?], accent.darken(25%))
+    lab((-4.6, -5.6), [Faisabilité], [Peut-on le réaliser ?], brand)
+    lab((4.6, -5.6), [Viabilité], [Est-ce soutenable ?], good.darken(10%))
   }),
-  caption: [Roue de faisabilité (1 très faible, 5 très forte)],
+  caption: [Roue de faisabilité : désirabilité, faisabilité et viabilité de Tawa],
 )
-Le projet est solide sur les dimensions *technique, sociale et environnementale* : technologies web maîtrisées, besoin fort, faible empreinte. Les points faibles sont les *données et partenariats* (accès aux horaires de la Transtu, numéro court SMS) et la *viabilité économique* liée à la gratuité pour l'usager. Au regard des trois lentilles de la conception centrée sur l'humain, la désirabilité est acquise, tandis que la faisabilité et la viabilité dépendent des actions ci-dessous.
+Le projet est solide sur les plans *technique, social et environnemental*. Ses points faibles sont les *données et partenariats* (horaires Transtu, numéro court SMS) et la *viabilité économique* liée à la gratuité. La désirabilité est acquise ; la faisabilité et la viabilité dépendent des actions ci-dessous.
 
 #tab([Évaluation détaillée de la faisabilité],
   btable(columns: (auto, 1.7fr, 1.3fr, auto),
     ([Dimension], [Argumentation], [Action ou condition], [Note]),
     [Technique], [Application web, API et base de données relèvent des compétences GL du groupe. L'estimation repose sur une moyenne pondérée des signalements récents et de l'horaire théorique. SMS via une passerelle API.], [Prototype testé sur un arrêt ; hébergement cloud standard pour la montée en charge.], [4/5],
     [Économique], [Coûts d'amorçage faibles (environ 10 000 DT la première année hors salaires, estimation) ; revenus B2B à démontrer.], [Signer un établissement pilote ; candidater au Fonds TIC et aux concours de startups.], [3/5],
-    [Organisationnelle], [Équipe de huit étudiants aux rôles définis ; continuité incertaine après le semestre.], [Porter le projet en PFE ou en club ; label Startup Act en cas de création.], [3/5],
+    [Organisationnelle], [Équipe de huit étudiants aux rôles définis ; continuité incertaine dans la durée.], [Porter le projet en PFE ou en club ; label Startup Act en cas de création.], [3/5],
     [Commerciale], [Adoption usager facilitée par la gratuité ; intérêt des acheteurs (universités, employeurs) à confirmer.], [Trois entretiens acheteurs : vie étudiante, ressources humaines d'entreprises du pôle.], [3/5],
     [Environnementale], [Service numérique sobre, sans matériel ; il favorise le transport public.], [Mesurer le report modal ; page de moins de 300 Ko.], [4/5],
     [Sociale], [Inclusion par SMS et affiche ; s'appuie sur la solidarité existante entre usagers.], [Vérifier la compréhension du SMS par des usagers peu lettrés.], [4/5],
@@ -681,7 +695,7 @@ Le projet est solide sur les dimensions *technique, sociale et environnementale*
 )
 
 #set page(flipped: false, margin: 2cm)
-#apport[Le BMC a rendu visible la tension entre la gratuité imposée par le sujet et la viabilité. Il a conduit au modèle *B2B2C* : les bénéficiaires indirects (établissements, employeurs) paient pour les effets obtenus, moins de retards et des données. Chaque proposition de valeur du BMC correspond au VPC, et les partenaires clés répondent aux points faibles de la roue de faisabilité (données, SMS).]
+#apport[Le BMC a résolu la tension entre gratuité et viabilité par le modèle *B2B2C* : établissements et employeurs paient pour moins de retards et des données agrégées. Ses propositions de valeur reprennent le VPC, et ses partenaires clés couvrent les points faibles de la roue (données, SMS).]
 
 == Carte des parties prenantes
 #tab([Parties prenantes et rôle dans l'adoption],
@@ -711,7 +725,7 @@ Le modèle reste équilibré tant que la croissance est portée par les établis
 // =====================================================================
 = Prototype
 == Objectif du prototype
-Le prototype doit vérifier l'hypothèse la plus risquée : _un usager accepte-t-il de décider (attendre ou partir) à partir d'une estimation issue des signalements d'autres usagers, et un usager sans data comprend-il le service par SMS ?_ Il prend trois formes : une *maquette interactive haute fidélité* (web, cliquable), une *simulation SMS* en « magicien d'Oz » (un membre répond manuellement aux SMS pendant le test) et une *affiche papier* posée à l'arrêt.
+Le prototype vérifie l'hypothèse la plus risquée : _un usager décide-t-il (attendre ou partir) à partir des signalements d'autres usagers, et un usager sans data comprend-il le service par SMS ?_ Il prend trois formes : une *maquette interactive*, une *simulation SMS* en « magicien d'Oz » (un membre répond à la main) et une *affiche papier* à l'arrêt.
 
 #figure(image("assets/proto_app.png", width: 100%), caption: [Prototype : accueil, signalement, plan B et trajet habituel])
 
@@ -745,7 +759,7 @@ Le prototype doit vérifier l'hypothèse la plus risquée : _un usager accepte-t
     bx((0, 1.7), 3.6, 1.1, [*Horaires théoriques* \ Transtu, relevés terrain], brand)
     bx((0, 0.2), 3.6, 1.1, [*Flux officiel temps réel* \ (dès disponibilité)], gray)
     bx((5, 1.2), 4.2, 2.4, [*Moteur Tawa* \ fusion pondérée \ (fraîcheur, réputation) \ anti fraude, anonymisation \ fourchette et confiance], brand)
-    bx((10.8, 3.4), 3.6, 0.9, [Application web, bot WhatsApp], good)
+    bx((10.8, 3.4), 3.6, 0.9, [Application web \ bot WhatsApp], good)
     bx((10.8, 2.25), 3.6, 0.9, [SMS (passerelle opérateur)], good)
     bx((10.8, 1.1), 3.6, 0.9, [Affiche, écran campus], good)
     bx((10.8, -0.05), 3.6, 0.9, [Tableau de bord B2B agrégé], accent)
@@ -757,8 +771,8 @@ Le prototype doit vérifier l'hypothèse la plus risquée : _un usager accepte-t
 *Règle d'estimation.* Un passage est « confirmé » si au moins deux signalements concordent en cinq minutes, ou si un contributeur dont la fiabilité dépasse 80 % le signale. L'arrivée à l'arrêt suivant est estimée par l'heure du dernier passage confirmé, plus le temps de parcours moyen observé, plus ou moins sa dispersion. Sans signalement depuis 30 minutes, l'horaire théorique est affiché avec la mention « incertain ».
 
 == Usage de l'intelligence artificielle
-- *Dans la solution :* aucune IA dans le MVP ; la règle de fusion est transparente et explicable. Une prédiction des retards est envisagée en version 3, uniquement si l'historique est suffisant, et ses estimations seraient comparées aux passages confirmés (erreur absolue moyenne publiée) avant toute mise en production.
-- *Pour préparer le travail :* un outil d'IA générative a servi à mettre en forme le dossier, proposer des gabarits de tableaux et de canevas et générer les maquettes HTML. Chaque donnée chiffrée renvoie à sa source en annexe D, relue par le groupe ; les tableaux marqués « données illustratives » sont consolidés avec les relevés de terrain.
+- *Dans la solution :* aucune IA dans le MVP, la règle de fusion reste explicable. Une prédiction des retards pourra venir en version 3, si l'historique le permet et après comparaison aux passages confirmés.
+- *Pour préparer le travail :* un outil d'IA générative a servi à la mise en forme, aux gabarits de tableaux et aux maquettes HTML. Les chiffres et sources ont été vérifiés par le groupe ; les tableaux « données illustratives » sont consolidés avec les relevés de terrain.
 
 // =====================================================================
 = Tests utilisateurs et améliorations
@@ -806,7 +820,7 @@ Synthèse : T1 réussie par les quatre participants concernés (16 secondes en m
     [A2], [Plan B proposant d'abord une option plus chère (P2)], [Tri par durée], [Tri par surcoût, la durée en second critère],
     [A3], [SMS difficile pour un usager arabophone (P4)], [SMS en français], [Réponse en arabe et affiche bilingue],
   ))
-#apport[Le test remet en cause notre hypothèse initiale, « plus l'estimation est précise, plus elle est utile » : les usagers font davantage confiance à une *fourchette justifiée* qu'à une fausse précision. C'est le principal apprentissage du prototype, et il modifie l'algorithme qui affiche désormais la dispersion.]
+#apport[Le test contredit notre hypothèse « plus l'estimation est précise, plus elle est utile » : les usagers font davantage confiance à une *fourchette justifiée* qu'à une fausse précision. L'algorithme affiche désormais la dispersion.]
 
 // =====================================================================
 = KPIs, risques et conformité
@@ -835,7 +849,7 @@ Synthèse : T1 réussie par les quatre participants concernés (16 secondes en m
     [Sécurité physique (téléphone au bord de la route, covoiturage)], [Moyenne], [Élevé], [Signalement en un geste ; covoiturage limité aux comptes campus vérifiés, option entre étudiantes.],
     [Fracture numérique persistante], [Moyenne], [Moyen], [SMS en arabe, affiches, relais kiosquiers.],
     [Effet rebond du plan B vers le taxi], [Faible], [Faible], [Transport public et marche toujours proposés en premier.],
-    [Continuité après le semestre], [Élevée], [Élevé], [PFE, club, candidature à un incubateur.],
+    [Continuité du projet dans la durée], [Élevée], [Élevé], [PFE, club, candidature à un incubateur.],
   ))
 
 == Conformité et normes
@@ -910,7 +924,7 @@ Coordinateur : *#coordinateur*. Chaque membre a pris en charge un volet du proje
 #tab([Tableau des contributions],
   btable(columns: (1.4fr, 1fr, auto, auto, 1.2fr),
     ([Tâche], [Responsable], [Échéance], [Avancement], [Preuve]),
-    [Coordination, planning, cohérence du dossier], [Mohamed Amine Haouas], [29/11/2026], [Terminé], [Comptes rendus, dossier final],
+    [Coordination, planning, cohérence du dossier], [Youssef Sghairi], [29/11/2026], [Terminé], [Comptes rendus, dossier final],
     [Prototype : maquette, SMS, affiche], [Mohamed Amine Haouas], [22/11/2026], [Terminé], [Chapitre 12, lien de démonstration],
     [Enquête : guide, entretiens], [Mohamed Yassine Taieb], [08/11/2026], [Terminé], [Chapitre 3, annexe A],
     [Observation terrain, synthèse des insights], [Adem Saidi], [10/11/2026], [Terminé], [Chapitre 3],
@@ -925,9 +939,9 @@ Coordinateur : *#coordinateur*. Chaque membre a pris en charge un volet du proje
 
 // =====================================================================
 #heading(numbering: none)[Conclusion]
-Partis d'un constat partagé par tous les usagers du Grand Tunis, l'incertitude sur le passage du bus, nous avons appliqué la démarche Design Thinking pour passer d'une idée d'application d'horaires à un service d'information *collaboratif, inclusif et gratuit*. L'enquête a montré que l'information existe déjà chez les usagers ; le benchmark, que l'espace « frais et accessible » est inoccupé ; les tests, qu'une fourchette justifiée inspire plus confiance qu'une fausse précision.
+Partis de l'incertitude sur le passage du bus, nous sommes passés d'une idée d'application d'horaires à un service d'information *collaboratif, inclusif et gratuit*. L'enquête a montré que l'information existe déjà chez les usagers, le benchmark que l'espace « frais et accessible » est libre, et les tests qu'une fourchette justifiée inspire plus confiance qu'une fausse précision.
 
-Tawa répond aux deux contraintes du sujet : il n'augmente pas le budget de l'usager et il reste accessible sans smartphone. Ses limites sont connues, au premier rang desquelles le démarrage à froid et la dépendance aux partenariats ; le pilote INSAT prévu au premier semestre 2027 permettra de les mesurer grâce aux indicateurs K1 à K7. Ce projet montre comment un travail d'ingénieur, centré sur l'humain plutôt que sur la technologie, peut contribuer à une mobilité tunisienne plus équitable et plus sobre.
+Tawa respecte les deux contraintes du sujet : aucun surcoût pour l'usager et un accès sans smartphone. Ses limites, le démarrage à froid et la dépendance aux partenariats, seront mesurées pendant le pilote INSAT de 2027 grâce aux indicateurs K1 à K7.
 
 // =====================================================================
 #set heading(numbering: "A.1")
@@ -975,7 +989,6 @@ Tawa répond aux deux contraintes du sujet : il n'augmente pas le budget de l'us
 Les facteurs « voiture 0,2 kg/km » et « bus 0,1 kg par passager et par km » sont des ordres de grandeur courants (Base Empreinte de l'ADEME), à affiner pour le contexte tunisien (taux de remplissage, âge du parc).
 
 = Annexe : sources
-Sources consultées le 28 novembre 2026.
 #tab([Sources],
   btable(columns: (auto, 1fr),
     ([Réf.], [Source]),
@@ -993,5 +1006,4 @@ Sources consultées le 28 novembre 2026.
     [D12], [INSEE, d'après ADEME et Arcep (2022), « Équipements électroniques et conséquences environnementales » ; Ekwateur, valeur ADEME de 31 kg CO#sub[2]e. #link("https://www.insee.fr/fr/statistiques/8616809") ; #link("https://ekwateur.fr/blog/enjeux-environnementaux/empreinte-carbone-smartphone/")],
     [D13], [WebManagerCenter, « 86 % des usagers des bus du transport public insatisfaits » (INC), mai 2013. #link("https://www.webmanagercenter.com/2013/05/03/134358/tunisie-86-des-usagers-des-bus-du-transport-public-insatisfaits/")],
     [D14], [Loi organique n° 2004-63 du 27 juillet 2004 sur la protection des données à caractère personnel ; loi n° 2018-20 du 17 avril 2018 (Startup Act).],
-    [D15], [Supports du cours Design Thinking & Innovation, Dr Naouel Abdelmoula, INSAT 2026.],
   ))
