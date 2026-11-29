@@ -86,7 +86,7 @@
   #v(0.7cm)
   #line(length: 100%, stroke: 1pt)
   #v(0.4cm)
-  #image("assets/logo/tawa-mark.png", height: 2cm)
+  #image("assets/logo/tawa-wordmark.png", height: 1.5cm)
   #v(0.1cm)
   #block(text(size: 24pt, weight: "bold", title))
   #v(0.1cm)
