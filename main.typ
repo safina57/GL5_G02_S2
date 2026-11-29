@@ -489,7 +489,7 @@ La séance d'idéation (90 minutes, huit membres) a enchaîné *brainwriting 6-3
     [Système de produits], [Application web, bot, SMS, affiche et écran : une même donnée, cinq canaux],
     table.cell(rowspan: 4)[Expérience], [Service], [Plan B classé par surcoût],
     [Canal], [Affiche à l'arrêt et SMS : l'information va chercher l'usager là où il attend],
-    [Marque], [« Tawa », « maintenant » en derja : proximité et ton local],
+    [Marque], [« Tawa » : nom court, proximité et ton local],
     [Engagement], [Signaler, c'est aider les autres ; reconnaissance des contributeurs fiables],
   ))
 #apport[Les idées les plus techniques (GPS, apprentissage automatique) étaient les moins faisables. La matrice effort/impact a justifié de bâtir sur un comportement existant, s'informer entre usagers. L'originalité de Tawa relève de la *configuration* et de l'*expérience* plus que de la technologie.]
