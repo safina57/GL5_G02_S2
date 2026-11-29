@@ -27,11 +27,11 @@
 #unnumbered[Résumé]
 #v(0.6cm)
 
-Dans le Grand Tunis, l'usager du bus ou du métro ne sait pas quand son véhicule passera : l'offre de la Transtu a fortement baissé et l'information en temps réel n'existe pas encore. Il en résulte des attentes longues, des retards et un recours coûteux au taxi, d'abord pour ceux qui n'ont ni voiture, ni budget, ni connexion mobile.
+Dans le Grand Tunis, l'usager du bus ou du métro ne sait pas quand passera le prochain véhicule : le parc de la Transtu a fortement baissé et aucune information en temps réel n'est disponible. Il en résulte des attentes longues, des retards en cours et des taxis à 8 ou 10 dinars pour ceux qui ne peuvent plus attendre. Les plus touchés n'ont ni voiture, ni budget taxi, ni forfait data.
 
-Par la démarche Design Thinking, nous avons conçu *Tawa*. Les usagers signalent en un geste le passage d'un bus ; fusionnés avec les horaires théoriques, ces signalements donnent une estimation en fourchette avec un indice de confiance. Le service est gratuit, accessible par application web, WhatsApp, SMS et affiche QR, et propose un plan B classé par surcoût. Le modèle B2B2C fait payer les établissements, les employeurs et les autorités.
+En suivant la démarche Design Thinking, nous avons conçu *Tawa* (« maintenant » en derja). Les usagers signalent en un geste le passage d'un bus. Ces signalements, combinés aux horaires théoriques, donnent une estimation en fourchette (par exemple « 6 à 10 min ») accompagnée d'un niveau de confiance. Le service est gratuit pour l'usager, accessible par application web, WhatsApp, SMS et affiche à l'arrêt, et propose des alternatives triées par surcoût. Il serait financé par les établissements, les employeurs et les autorités (modèle B2B2C).
 
-Le dossier présente les outils de la démarche, le prototype et ses tests, les indicateurs d'impact (ODD 10 et 11) et une ACV simplifiée : environ 0,25 kg CO#sub[2]e par usager et par an.
+Le dossier présente l'enquête (six entretiens, deux observations), le prototype testé avec cinq personnes, les indicateurs d'impact (ODD 10 et 11) et une ACV simplifiée : environ 0,3 kg CO#sub[2]e par usager et par an.
 
 #v(0.6cm)
 *Mots clés :* Design Thinking, mobilité urbaine, Grand Tunis, information voyageur, crowdsourcing, inclusion numérique, ODD 10, ODD 11
@@ -39,7 +39,7 @@ Le dossier présente les outils de la démarche, le prototype et ses tests, les 
 // =====================================================================
 = Introduction et démarche
 == Contexte du projet
-Le projet répond à une problématique importante pour la Tunisie, en lien avec les Objectifs de développement durable :
+Le sujet GL2, rattaché aux ODD 10 et 11, pose la question suivante :
 
 #keybox([Problématique GL2])[_Comment aider les étudiants et les travailleurs à organiser leurs déplacements lorsque les horaires, les correspondances ou la disponibilité des transports sont difficiles à connaître, sans augmenter leur budget ni exclure les personnes peu connectées ?_ ODD prioritaires : 10 et 11.]
 
@@ -72,14 +72,14 @@ Chaque chiffre public renvoie à une source de l'annexe D ; les calculs fondés 
 #tab([Indicateurs de contexte],
   btable(columns: (auto, 1fr, auto),
     ([Indicateur], [Donnée], [Source]),
-    [Offre de bus], [Le parc Transtu en service était tombé à environ 350 bus (contre 1 157 une décennie plus tôt). Pour la rentrée 2025/2026, environ 750 bus sont programmés, soit +53 % sur les lignes régulières.], [D1, D2],
+    [Offre de bus], [Le parc Transtu en service était tombé à environ 350 bus, contre 1 157 dix ans plus tôt. Pour la rentrée 2025/2026, la Transtu a programmé environ 750 bus.], [D1 à D3],
     [Part modale], [La part des transports collectifs dans les déplacements du Grand Tunis est passée de 68 % en 1977 à 28 % en 2011.], [D4],
-    [Satisfaction], [86 % des usagers de bus se déclaraient insatisfaits (enquête INC, 2013).], [D13],
+    [Satisfaction], [86 % des usagers de bus se déclaraient insatisfaits (enquête INC de 2013, la plus récente parmi nos sources).], [D13],
     [Information voyageur], [Le ministère du Transport annonce (octobre 2026) une application, un portail et des écrans en station ; le suivi en temps réel prévu pour fin 2025 n'est pas encore disponible.], [D7],
     [Connectivité], [Pénétration de l'internet mobile 88,5 % mais offres 3G/4G 69,4 % (décembre 2024).], [D6],
     [Données récentes], [Enquête ménages déplacements AUGT/JICA (7 000 ménages, janvier à mars 2026), résultats non encore publiés.], [D5],
   ))
-#apport[Le problème n'est pas seulement l'offre mais l'*incertitude* : même avec plus de bus, l'usager ne sait pas quand il passera. Une solution réservée aux smartphones exclurait près d'un tiers de la population, d'où les canaux SMS et affiche.]
+#apport[Le problème n'est pas seulement l'offre mais l'*incertitude* : même avec plus de bus, l'usager ne sait pas quand le sien passera. Environ 30 % des abonnements mobiles n'incluent pas de data 3G/4G (D6). Une solution réservée aux smartphones laisserait ces usagers de côté, d'où les canaux SMS et affiche.]
 
 == Délimitation du projet
 #tab([Périmètre du projet],
@@ -95,10 +95,10 @@ Chaque chiffre public renvoie à une source de l'annexe D ; les calculs fondés 
 
 == Lien avec les Objectifs de développement durable
 #grid(columns: (1fr, 1fr), gutter: 10pt,
-  cell([ODD 11 : villes et communautés durables], "bus")[*Cible 11.2* : assurer l'accès de tous à des systèmes de transport sûrs, accessibles et viables, notamment en développant les transports publics. Tawa rend le transport public plus prévisible, donc plus attractif que la voiture ou le taxi.],
+  cell([ODD 11 : villes et communautés durables], "bus")[*Cible 11.2* : assurer l'accès de tous à des systèmes de transport sûrs, accessibles et viables, notamment en développant les transports publics. Tawa vise à rendre l'attente plus prévisible, pour que l'usager ne renonce pas au bus au profit du taxi ou de la voiture.],
   cell([ODD 10 : inégalités réduites], "users", c: accent)[*Cible 10.2* : favoriser l'intégration sociale de tous. Les plus pénalisés par l'incertitude sont ceux qui n'ont ni voiture, ni budget taxi, ni data. Tawa leur reste accessible par SMS et par affiche.],
 )
-Contributions secondaires : ODD 4 (moins de cours manqués), ODD 13 (report modal évitant des trajets en voiture ou en taxi) et ODD 5 (covoiturage entre étudiantes pour la sécurité).
+Contributions secondaires : ODD 4 (moins de cours manqués), ODD 13 (trajets en voiture ou en taxi évités) et ODD 5 (sécurité des étudiantes, si le covoiturage entre étudiantes est ajouté en version 2).
 
 // =====================================================================
 = Empathie : enquête de terrain
@@ -140,10 +140,10 @@ Contributions secondaires : ODD 4 (moins de cours manqués), ODD 13 (report moda
   btable(columns: (auto, 1fr, auto),
     ([Rang], [Insight], [Appui]),
     [1], [L'usager souffre davantage de l'*incertitude* que de la durée : savoir qu'il faut attendre 20 minutes est acceptable, ne pas savoir ne l'est pas.], [E1, E5, observation],
-    [2], [L'information existe *déjà chez les autres usagers* (groupes WhatsApp, questions à l'arrêt) mais elle n'est ni structurée ni partagée au delà d'un petit cercle.], [E2, E4, observation],
+    [2], [L'information existe *déjà chez les autres usagers* (groupes WhatsApp, questions à l'arrêt) mais elle n'est ni structurée ni partagée au-delà d'un petit cercle.], [E2, E4, observation],
     [3], [La solution doit être *gratuite* et *utilisable sans data*, sinon elle exclut les plus touchés.], [E3, E4, D6],
   ))
-#apport[L'enquête a déplacé notre idée de départ, une application d'horaires, vers un *outil de partage d'information entre usagers* : les données officielles en temps réel n'existant pas encore, ce sont les usagers eux mêmes qui détiennent l'information fraîche.]
+#apport[L'enquête a déplacé notre idée de départ, une application d'horaires, vers un *outil de partage d'information entre usagers* : les données officielles en temps réel n'existant pas encore, ce sont les usagers eux-mêmes qui détiennent l'information fraîche.]
 
 // =====================================================================
 = Carte d'empathie et personas
@@ -198,7 +198,7 @@ Contributions secondaires : ODD 4 (moins de cours manqués), ODD 13 (report moda
       #ico("map-pin") *Lieu :* Ariana, à 9 km du campus \
       #ico("route") *Trajet :* marche, bus, marche ; 35 à 80 min \
       #ico("wallet") *Budget :* abonnement étudiant, taxi exceptionnel \
-      #ico("message-square") *Équipement :* Android d'entrée de gamme, 2 à 3 Go par mois \
+      #ico("smartphone") *Équipement :* Android d'entrée de gamme, 2 à 3 Go par mois \
       #ico("users") *Usages :* WhatsApp, Instagram, groupes Facebook de promotion
     ],
     btable(columns: (auto, 1fr),
@@ -262,12 +262,12 @@ Contributions secondaires : ODD 4 (moins de cours manqués), ODD 13 (report moda
 #figure(
   grid(columns: (1fr,) * 3, gutter: 8pt,
     ..(
-      ("clock", [7h20, à la maison], [Ines ouvre Tawa ou reçoit un SMS : « Bus 28 vu à Ariana Centre il y a 3 min, 6 à 10 min ». Elle part sereinement.]),
-      ("user-round-x", [7h30, à l'arrêt], [Un bus plein passe sans s'arrêter. Elle appuie sur « Bus plein » et les usagers des arrêts suivants sont prévenus.]),
-      ("shuffle", [7h40, l'attente s'allonge], [Tawa détecte une attente de plus de 20 minutes et propose un plan B : bus 41 et 9 minutes à pied, sans surcoût.]),
-      ("message-square", [Hédi, sans smartphone], [À un autre arrêt, Hédi lit l'affiche Tawa et envoie « TAWA CUN » par SMS gratuit. Il reçoit l'information en arabe.]),
-      ("shield-check", [8h15, à l'INSAT], [Ines arrive à l'heure. Ses signalements, confirmés par d'autres, augmentent son score de fiabilité.]),
-      ("chart-column", [Fin du mois], [L'administration consulte le tableau de bord : lignes et créneaux les plus pénalisants, base d'un dialogue avec la Transtu.]),
+      ("clock", [7h20, à la maison], [Ines consulte Tawa : « Bus 28 signalé il y a 3 min, attendu à Ariana Centre dans 14 à 18 min ». Elle part à 7h30 au lieu de 7h00.]),
+      ("user-round-x", [7h36, à l'arrêt], [Le bus arrive plein et ne s'arrête pas. Ines appuie sur « Bus plein » ; les usagers des arrêts suivants sont prévenus.]),
+      ("shuffle", [7h52, toujours à l'arrêt], [Tawa estime le prochain 28 à plus de 20 min et propose le bus 41 puis 9 minutes à pied, sans surcoût, arrivée vers 8h21.]),
+      ("message-square", [Hédi, sans smartphone], [À son arrêt de Ben Arous, Hédi envoie par SMS gratuit le code inscrit sur l'affiche Tawa. Il reçoit la réponse en arabe.]),
+      ("shield-check", [8h21, à l'INSAT], [Ines arrive avant son cours de 8h30. Ses signalements, confirmés par d'autres usagers, augmentent son score de fiabilité.]),
+      ("chart-column", [Fin du mois], [L'administration consulte le tableau de bord : lignes et créneaux où les retards sont les plus fréquents, base d'un échange avec la Transtu.]),
     ).enumerate().map(((i, (ic, t, b))) => block(stroke: 0.6pt + brand, radius: 2pt, inset: 8pt, width: 100%, height: 3.4cm)[
       #set par(justify: false, leading: 0.55em)
       #text(9pt, weight: "bold", fill: brand)[#ico(ic) #h(3pt) #(i + 1). #t] \
@@ -277,7 +277,7 @@ Contributions secondaires : ODD 4 (moins de cours manqués), ODD 13 (report moda
   ),
   caption: [Storyboard en six scènes],
 )
-#apport[Le parcours a localisé les deux pics de douleur, *attendre* et *décider*, qui deviennent les deux fonctions indispensables du MVP : l'estimation avec confiance et le plan B. Le storyboard a fait émerger la valeur *institutionnelle* (scène 6), à l'origine du modèle économique B2B2C.]
+#apport[Le parcours a localisé les deux pics de douleur, *attendre* et *décider*. Ils correspondent aux deux fonctions centrales du service : l'estimation avec niveau de confiance (priorité _Must_) et le plan B (priorité _Should_, réduit à une liste fixe d'alternatives dans le MVP). Le storyboard a aussi fait apparaître l'intérêt des établissements pour des données de retard (scène 6), qui a orienté le modèle économique vers le B2B2C.]
 
 // =====================================================================
 = Benchmark, positionnement et USP
@@ -324,9 +324,9 @@ Contributions secondaires : ODD 4 (moins de cours manqués), ODD 13 (report moda
     #set par(justify: false)
     *Axes.* Les deux critères les plus cités par le persona : la fraîcheur de l'information et l'accessibilité sans smartphone ni data.
 
-    *Lecture.* Le quadrant « frais et accessible » est inoccupé : les applications de navigation sont peu fraîches à Tunis, les pratiques informelles ne sont pas structurées et l'application officielle exclura les usagers sans data. C'est l'espace de Tawa.
+    *Lecture.* Aucune offre n'occupe le quadrant « frais et accessible » : les applications de navigation n'ont pas de données fraîches à Tunis, les pratiques informelles ne sont pas structurées et l'application officielle demandera un smartphone avec data, hors écrans en station.
 
-    *Stratégie.* Tawa est *complémentaire* de l'offre officielle : son flux sera intégré dès qu'il existera, tandis que Tawa conserve sa valeur propre (SMS, signalements « bus plein », plan B à coût constant).
+    *Stratégie.* Tawa se place en *complément* de l'offre officielle : son flux sera intégré dès qu'il existera, et Tawa garde ce que l'application officielle ne prévoit pas (SMS, signalements « bus plein », plan B à coût constant).
   ],
 )
 
@@ -347,10 +347,10 @@ Contributions secondaires : ODD 4 (moins de cours manqués), ODD 13 (report moda
     [Information sans data (insight 3)], [Toutes les offres numériques exigent la data], [SMS gratuit et affiche QR],
     [Alternative abordable], [Le plan B actuel est le taxi], [Plan B trié par surcoût],
   ))
-#keybox([Formulation de l'USP])[*Pour* les étudiants et travailleurs pendulaires du Grand Tunis *qui* perdent du temps et de l'argent à cause de bus imprévisibles, *notre solution* Tawa indique quand le bus passera vraiment grâce aux signalements des autres usagers, même par SMS, et propose un plan B sans surcoût, *contrairement aux* applications de navigation qui exigent un smartphone et des données en temps réel encore indisponibles.
+#keybox([Formulation de l'USP])[*Pour* les étudiants et travailleurs pendulaires du Grand Tunis *qui* perdent du temps et de l'argent à cause de bus imprévisibles, *notre solution* Tawa estime l'arrivée du prochain bus à partir des signalements des autres usagers, consultable aussi par SMS, et propose une alternative sans surcoût, *contrairement aux* applications de navigation, qui exigent un smartphone avec data et s'appuient sur des horaires théoriques.
 
-*Trois bénéfices clés :* moins d'attente subie, aucun surcoût, accessible à tous. *Élément différenciant :* indice de confiance communautaire et canal SMS.]
-#apport[Le benchmark nous a fait abandonner l'idée de refaire un calculateur d'itinéraires : la valeur réside dans la *fraîcheur partagée* et l'*accessibilité*. Il a aussi révélé l'arrivée de l'application officielle, ce qui nous a conduits à positionner Tawa en complément plutôt qu'en concurrent.]
+*Bénéfices visés :* savoir s'il faut attendre ou partir, ne pas dépenser plus que l'abonnement, accéder au service sans data. *Élément différenciant :* une estimation en fourchette avec niveau de confiance, issue des usagers et disponible par SMS.]
+#apport[Le benchmark nous a fait abandonner l'idée de refaire un calculateur d'itinéraires, déjà proposé par Google Maps et Moovit. Ce qui manque, c'est une information *récente* et *accessible sans data*. Il a aussi révélé l'annonce de l'application officielle, ce qui nous a conduits à positionner Tawa en complément plutôt qu'en concurrent.]
 
 // =====================================================================
 = Définition : POV et HMW
@@ -385,7 +385,7 @@ Questions secondaires utilisées en idéation :
 // =====================================================================
 = Idéation et sélection
 == Méthode
-La séance d'idéation (90 minutes, huit membres) a enchaîné *brainwriting 6-3-5* sur le HMW, *SCAMPER* sur les pratiques existantes, *« Et si... ? »* sur les contraintes, puis regroupement par affinité, vote et scoring ICE.
+La séance d'idéation (90 minutes, huit membres) a enchaîné un *brainwriting* inspiré du 6-3-5 (adapté à huit participants, trois idées par tour) sur le HMW, *SCAMPER* sur les pratiques existantes, *« Et si... ? »* sur les contraintes, puis regroupement par affinité, vote et scoring ICE.
 
 == Idées produites
 #tab([Les quatorze idées produites],
@@ -446,7 +446,7 @@ La séance d'idéation (90 minutes, huit membres) a enchaîné *brainwriting 6-3
       content((5, -0.6), text(8pt)[Effort])
       content((-0.6, 5), text(8pt)[Impact], angle: 90deg)
       let p(x, y, l, c) = { circle((x, y), radius: 0.32, fill: c, stroke: none); content((x, y), text(6.5pt, fill: white, weight: "bold", l)) }
-      p(3.5, 8.6, "1", good); p(2.0, 6.0, "4", good); p(3.2, 7.0, "2", good); p(5.6, 8.0, "3", good)
+      p(3.5, 8.6, "1", good); p(2.0, 6.0, "4", good); p(3.2, 7.0, "2", good); p(4.6, 8.0, "3", good)
       p(4.0, 5.4, "5", brand); p(6.6, 7.2, "6", brand); p(7.0, 6.0, "12", brand)
       p(8.0, 7.6, "11", gray); p(9.2, 8.9, "8", bad); p(9.0, 8.0, "7", bad); p(8.6, 3.0, "14", bad)
     }),
@@ -462,7 +462,7 @@ La séance d'idéation (90 minutes, huit membres) a enchaîné *brainwriting 6-3
 
     *Concept retenu :* la combinaison des idées *1, 2, 3 et 4* (score ICE supérieur ou égal à 250), complétée par le plan B.
 
-    Les idées 7, 8 et 14 ont un fort impact mais dépendent de l'opérateur ou d'un investissement matériel ; elles sont réservées à un partenariat futur.
+    Les idées 7 et 8 ont un fort impact mais dépendent de l'opérateur ou d'un investissement matériel ; elles sont réservées à un partenariat futur. L'idée 14 cumule un effort élevé et un impact faible sans l'opérateur.
   ],
 )
 
@@ -484,11 +484,11 @@ La séance d'idéation (90 minutes, huit membres) a enchaîné *brainwriting 6-3
     [Réseau], [Partenariats avec les universités, les opérateurs télécom et la Transtu],
     [Structure], [Communauté de contributeurs et ambassadeurs campus],
     [Processus], [Fusion des signalements et des horaires, pondérée par la réputation et la fraîcheur],
-    table.cell(rowspan: 2)[Offre], [Performance], [Fourchette et indice de confiance plutôt qu'une fausse précision],
-    [Système de produits], [Application web, bot, SMS, affiche et écran : une même donnée, cinq canaux],
+    table.cell(rowspan: 2)[Offre], [Performance], [Fourchette et niveau de confiance plutôt qu'une heure à la minute],
+    [Système de produits], [Une même estimation sur quatre canaux usagers (application web, bot WhatsApp, SMS, affiche) et un tableau de bord pour les établissements],
     table.cell(rowspan: 4)[Expérience], [Service], [Plan B classé par surcoût],
     [Canal], [Affiche à l'arrêt et SMS : l'information va chercher l'usager là où il attend],
-    [Marque], [« Tawa » : nom court, proximité et ton local],
+    [Marque], [« Tawa » (« maintenant » en derja) : un nom court, compris de tous à Tunis],
     [Engagement], [Signaler, c'est aider les autres ; reconnaissance des contributeurs fiables],
   ))
 #apport[Les idées les plus techniques (GPS, apprentissage automatique) étaient les moins faisables. La matrice effort/impact a justifié de bâtir sur un comportement existant, s'informer entre usagers. L'originalité de Tawa relève de la *configuration* et de l'*expérience* plus que de la technologie.]
@@ -525,7 +525,7 @@ La séance d'idéation (90 minutes, huit membres) a enchaîné *brainwriting 6-3
   }),
   caption: [Roue de faisabilité : désirabilité, faisabilité et viabilité de Tawa],
 )
-Le projet est solide sur les plans *technique, social et environnemental*. Ses points faibles sont les *données et partenariats* (horaires Transtu, numéro court SMS) et la *viabilité économique* liée à la gratuité. La désirabilité est acquise ; la faisabilité et la viabilité dépendent des actions ci-dessous.
+Les notes les plus hautes concernent les volets *technique, social et environnemental* (4/5). La plus basse concerne les *données et partenariats* (2/5 : horaires Transtu, numéro court SMS) ; les volets économique, organisationnel, commercial et juridique sont à 3/5. La désirabilité repose sur six entretiens et cinq tests : elle reste à confirmer pendant le pilote.
 
 #tab([Évaluation détaillée de la faisabilité],
   btable(columns: (auto, 1.7fr, 1.3fr, auto),
@@ -654,9 +654,9 @@ Le projet est solide sur les plans *technique, social et environnemental*. Ses p
           - Historique de ponctualité],
       ),
       cell([Propositions de valeur], "gift", c: accent, h: bh)[
-        *Usagers :* savoir si le bus vient vraiment, sinon un plan B *sans payer plus*, même *sans smartphone*.
+        *Usagers :* savoir si le bus arrive bientôt et, sinon, quelle alternative prendre *sans payer plus*, même *sans smartphone*.
 
-        *Établissements et employeurs :* moins de retards, tableau de bord de la ponctualité des lignes desservant le site, qualité de vie.
+        *Établissements et employeurs :* moins de retards, tableau de bord de la ponctualité des lignes desservant le site.
 
         *Autorités et opérateur :* remontées de terrain continues (bus pleins, perturbations), complément gratuit à l'information officielle.],
       grid(rows: (auto, auto), gutter: 5pt,
@@ -685,7 +685,7 @@ Le projet est solide sur les plans *technique, social et environnemental*. Ses p
     v(-4pt)
     grid(columns: (1fr, 1fr), gutter: 5pt,
       cell([Structure de coûts (année 1, estimations)], "wallet", c: bad)[
-        Hébergement et outils 2 000 DT ; SMS sortants (50 000 à 0,03 DT) 1 500 DT ; numéro court et frais opérateur 3 000 DT ; affiches (100 arrêts) 500 DT ; juridique et INPDP 1 000 DT ; animation et communication 2 000 DT. *Total : environ 10 000 DT*, développement assuré par l'équipe.],
+        Hébergement et outils 2 000 DT ; SMS sortants (225 usagers SMS × 220 jours ≈ 50 000 SMS à 0,03 DT) 1 500 DT ; numéro court et frais opérateur 3 000 DT ; affiches (100 arrêts) 500 DT ; juridique et INPDP 1 000 DT ; animation et communication 2 000 DT. *Total : environ 10 000 DT*, développement assuré par l'équipe.],
       cell([Sources de revenus (gratuit pour l'usager)], "banknote", c: good)[
         *Licence établissement* (tableau de bord et écran) : 2 000 à 4 000 DT par an ; *avantage mobilité employeur* : 1 à 2 DT par salarié et par mois ; *rapports de ponctualité* agrégés et anonymes pour les autorités ; *subventions et prix* ; *sponsoring local* sur les affiches. Objectif de l'année 1 : trois licences et une subvention.],
     )
@@ -693,8 +693,8 @@ Le projet est solide sur les plans *technique, social et environnemental*. Ses p
   caption: [Business Model Canvas de Tawa (version finale)],
 )
 
-#set page(flipped: false, margin: 2cm)
 #apport[Le BMC a résolu la tension entre gratuité et viabilité par le modèle *B2B2C* : établissements et employeurs paient pour moins de retards et des données agrégées. Ses propositions de valeur reprennent le VPC, et ses partenaires clés couvrent les points faibles de la roue (données, SMS).]
+#set page(flipped: false, margin: 2cm)
 
 == Carte des parties prenantes
 #tab([Parties prenantes et rôle dans l'adoption],
@@ -716,10 +716,10 @@ Le projet est solide sur les plans *technique, social et environnemental*. Ses p
     [Subventions et prix], [10 000], [15 000], [0],
     [*Total des revenus*], [*19 000*], [*41 000*], [*69 000*],
     [Coûts d'exploitation hors salaires], [10 000], [22 000], [40 000],
-    [Salaires (1 puis 2 ETP dès l'année 2)], [0], [18 000], [36 000],
+    [Salaires (1 ETP en année 2, 2 en année 3)], [0], [18 000], [36 000],
     [*Résultat*], [*+9 000*], [*+1 000*], [*-7 000*],
   ))
-Le modèle reste équilibré tant que la croissance est portée par les établissements. L'année 3 exige soit un contrat avec l'opérateur ou une autorité, soit davantage d'employeurs ; c'est un risque économique identifié au chapitre 14.
+Les deux premières années sont à l'équilibre grâce aux licences et aux subventions. En année 3, les subventions s'arrêtent et deux salaires pèsent sur les coûts : il faut un contrat avec l'opérateur ou une autorité, ou davantage d'employeurs. Ce risque figure dans la matrice des risques (chapitre 14, « financement insuffisant »).
 
 // =====================================================================
 = Prototype
@@ -737,10 +737,10 @@ Le prototype vérifie l'hypothèse la plus risquée : _un usager décide-t-il (a
     - Signalement anonyme en un geste, quatre types
     - Plan B classé par surcoût
     - Trajet habituel, mode hors ligne, régularité hebdomadaire
-    - Réponse SMS de moins de 160 caractères, en français et en arabe
+    - Réponse SMS en un seul message : 160 caractères au plus en français, 70 en arabe (encodage Unicode)
     - Affiche bilingue : QR, code SMS, horaires théoriques
 
-    Interface conçue selon le langage visuel Geist (Vercel) : typographie Geist, contrastes noir et blanc, bordures fines et icônes Lucide. Les lignes, horaires, prix et noms affichés sont fictifs.
+    Typographie Geist, icônes Lucide. Les horaires, prix et nombres de signalements affichés sont fictifs.
   ],
 )
 
@@ -755,15 +755,16 @@ Le prototype vérifie l'hypothèse la plus risquée : _un usager décide-t-il (a
     bx((0, 3.2), 3.6, 1.1, [*Signalements usagers* \ web, WhatsApp, SMS], accent)
     bx((0, 1.7), 3.6, 1.1, [*Horaires théoriques* \ Transtu, relevés terrain], brand)
     bx((0, 0.2), 3.6, 1.1, [*Flux officiel temps réel* \ (dès disponibilité)], gray)
-    bx((5, 1.2), 4.2, 2.4, [*Moteur Tawa* \ fusion pondérée \ (fraîcheur, réputation) \ anti fraude, anonymisation \ fourchette et confiance], brand)
-    bx((10.8, 3.4), 3.6, 0.9, [Application web \ bot WhatsApp], good)
-    bx((10.8, 2.25), 3.6, 0.9, [SMS (passerelle opérateur)], good)
-    bx((10.8, 1.1), 3.6, 0.9, [Affiche, écran campus], good)
-    bx((10.8, -0.05), 3.6, 0.9, [Tableau de bord B2B agrégé], accent)
+    bx((5, 1.2), 4.2, 2.4, [*Moteur Tawa* \ fusion pondérée \ (fraîcheur, réputation) \ anti-fraude, anonymisation \ fourchette et confiance], brand)
+    bx((10.8, 3.75), 3.6, 0.7, [Application web], good)
+    bx((10.8, 2.9), 3.6, 0.7, [Bot WhatsApp], good)
+    bx((10.8, 2.05), 3.6, 0.7, [SMS (passerelle opérateur)], good)
+    bx((10.8, 1.2), 3.6, 0.7, [Affiche à l'arrêt], good)
+    bx((10.8, 0.15), 3.6, 0.7, [Tableau de bord établissements], accent)
     for y in (3.75, 2.25, 0.75) { line((3.6, y), (5, 2.4), mark: (end: ">"), stroke: 0.7pt + muted) }
-    for y in (3.85, 2.7, 1.55, 0.4) { line((9.2, 2.4), (10.8, y), mark: (end: ">"), stroke: 0.7pt + muted) }
+    for y in (4.1, 3.25, 2.4, 1.55, 0.5) { line((9.2, 2.4), (10.8, y), mark: (end: ">"), stroke: 0.7pt + muted) }
   }),
-  caption: [Architecture : trois sources de données, un moteur de fusion, quatre canaux],
+  caption: [Architecture : trois sources de données, un moteur de fusion, quatre canaux usagers et un tableau de bord],
 )
 *Règle d'estimation.* Un passage est « confirmé » si au moins deux signalements concordent en cinq minutes, ou si un contributeur dont la fiabilité dépasse 80 % le signale. L'arrivée à l'arrêt suivant est estimée par l'heure du dernier passage confirmé, plus le temps de parcours moyen observé, plus ou moins sa dispersion. Sans signalement depuis 30 minutes, l'horaire théorique est affiché avec la mention « incertain ».
 
@@ -789,13 +790,13 @@ Le prototype vérifie l'hypothèse la plus risquée : _un usager décide-t-il (a
 #tab([Résultats des tests #illus],
   btable(columns: (auto, 1.2fr, auto, auto, auto, auto, 1.7fr), align: (center, left, center, center, center, center, left),
     ([P], [Profil], [T1], [T2], [T3], [T4], [Verbatim]),
-    [P1], [Étudiante GL3, bus], [14 s], [oui], [], [oui], [« Le "vu il y a 3 min" me rassure plus que l'heure. »],
+    [P1], [Étudiante GL3, bus], [14 s], [oui], [], [oui], [« Une heure à la minute, je n'y crois pas. Dites-moi plutôt quand il a été vu. »],
     [P2], [Étudiant RT4, métro], [22 s], [oui], [], [non], [« Le plan B me proposait d'abord un taxi plus cher. »],
     [P3], [Étudiante MPI, deux bus], [11 s], [oui], [], [oui], [« 8h12 précises ? Personne n'y croira. »],
     [P4], [Agent d'entretien, téléphone simple], [], [], [avec aide], [], [« Le SMS oui, mais en arabe ce serait mieux. »],
     [P5], [Responsable vie étudiante], [18 s], [], [], [oui], [« Le tableau de bord nous intéresse pour les justificatifs de retard. »],
   ))
-Synthèse : T1 réussie par les quatre participants concernés (16 secondes en moyenne) ; confiance moyenne de 3,2/5 avec une heure exacte (version 0), puis de 4,1/5 avec une fourchette et le dernier passage vu (version 1) ; un échec sur T4 dû au classement du plan B.
+Synthèse : T1 réussie par les quatre participants concernés, en 16 secondes en moyenne ; confiance moyenne de 3,2/5 dans l'heure exacte affichée par la version 0 ; T3 réussie avec aide ; un échec sur T4, dû au classement du plan B.
 
 == Débriefing selon les six chapeaux
 #tab([Débriefing des six chapeaux],
@@ -813,11 +814,11 @@ Synthèse : T1 réussie par les quatre participants concernés (16 secondes en m
 #tab([Améliorations de la version 0 à la version 1],
   btable(columns: (auto, 1fr, 0.8fr, 1.2fr),
     ([N°], [Constat], [Version 0], [Version 1 (prototype actuel)]),
-    [A1], [Méfiance envers une heure exacte (P1, P3)], [« Arrivée 08:12 »], [Fourchette « 6 à 10 min », dernier passage vu et badge de confiance],
+    [A1], [Méfiance envers une heure exacte (P1, P3)], [« Arrivée 08:12 »], [Fourchette « 6 à 10 min », dernier passage vu et nombre de signalements],
     [A2], [Plan B proposant d'abord une option plus chère (P2)], [Tri par durée], [Tri par surcoût, la durée en second critère],
     [A3], [SMS difficile pour un usager arabophone (P4)], [SMS en français], [Réponse en arabe et affiche bilingue],
   ))
-#apport[Le test contredit notre hypothèse « plus l'estimation est précise, plus elle est utile » : les usagers font davantage confiance à une *fourchette justifiée* qu'à une fausse précision. L'algorithme affiche désormais la dispersion.]
+#apport[Le test contredit notre hypothèse « plus l'estimation est précise, plus elle est utile » : les participants se méfient d'une heure à la minute (P1, P3) et veulent savoir d'où vient l'information. La version 1 affiche donc une fourchette, l'heure du dernier passage vu et le nombre de signalements. Le prochain test vérifiera que la note de confiance dépasse celle de la version 0 (3,2/5).]
 
 // =====================================================================
 = KPIs, risques et conformité
@@ -825,7 +826,7 @@ Synthèse : T1 réussie par les quatre participants concernés (16 secondes en m
 #tab([Indicateurs de performance et d'impact],
   btable(columns: (auto, 1.4fr, 1.3fr, auto, auto),
     ([N°], [Indicateur], [Mesure], [Cible pilote], [ODD]),
-    [K1], [Écart entre estimation et passage réel (erreur absolue moyenne)], [Estimations comparées aux passages confirmés], [5 min ou moins pour 70 %], [11.2],
+    [K1], [Écart entre estimation et passage réel], [Estimations comparées aux passages confirmés], [5 min ou moins dans 70 % des cas], [11.2],
     [K2], [Temps d'attente subi à l'arrêt], [Questionnaire avant et après, observation], [-20 % en deux mois], [11.2],
     [K3], [Part des utilisateurs via SMS ou affiche], [Statistiques par canal], [15 % ou plus], [10.2],
     [K4], [Dépense mensuelle de transport des panélistes], [Panel de 30 étudiants], [Stable ou en baisse], [10.2],
@@ -847,14 +848,15 @@ Synthèse : T1 réussie par les quatre participants concernés (16 secondes en m
     [Fracture numérique persistante], [Moyenne], [Moyen], [SMS en arabe, affiches, relais kiosquiers.],
     [Effet rebond du plan B vers le taxi], [Faible], [Faible], [Transport public et marche toujours proposés en premier.],
     [Continuité du projet dans la durée], [Élevée], [Élevé], [PFE, club, candidature à un incubateur.],
+    [Financement insuffisant (résultat négatif en année 3)], [Moyenne], [Élevé], [Contrat avec l'opérateur ou une autorité, davantage d'employeurs, plafonnement des SMS.],
   ))
 
 == Conformité et normes
-- *Loi organique n° 2004-63 du 27 juillet 2004* sur la protection des données à caractère personnel : déclaration auprès de l'INPDP, information des personnes, minimisation (aucun nom, aucune trace GPS conservée).
+- *Loi organique n° 2004-63 du 27 juillet 2004* sur la protection des données à caractère personnel (D14) : déclaration auprès de l'INPDP, information des personnes, minimisation (aucun nom, aucune trace GPS conservée).
 - *Cybersécurité :* bonnes pratiques de l'agence nationale compétente ; à terme ISO/IEC 27001 (sécurité de l'information) et ISO/IEC 27701 (vie privée).
-- *Accessibilité :* WCAG 2.1 niveau AA pour l'application web ; SMS sans caractères spéciaux.
+- *Accessibilité :* WCAG 2.1 niveau AA pour l'application web ; SMS français sans accents (alphabet GSM, 160 caractères), SMS arabe limité à 70 caractères.
 - *Transport :* le covoiturage reste un partage de frais sans but lucratif, sans intermédiation de transport rémunéré.
-- *Création d'entreprise :* éligibilité au label Startup Act (loi n° 2018-20) à étudier.
+- *Création d'entreprise :* éligibilité au label Startup Act (loi n° 2018-20, D14) à étudier.
 - *Données ouvertes :* cartographie des arrêts sous licence ODbL (OpenStreetMap), avec attribution.
 
 // =====================================================================
@@ -863,7 +865,7 @@ Synthèse : T1 réussie par les quatre participants concernés (16 secondes en m
 #tab([Cadre de l'ACV simplifiée],
   btable(columns: (auto, 1fr),
     ([Élément], [Choix]),
-    [Unité fonctionnelle], [Informer un usager sur ses trajets domicile campus pendant un an (220 jours, deux trajets par jour).],
+    [Unité fonctionnelle], [Informer un usager sur ses trajets domicile-campus pendant un an (220 jours, deux trajets par jour).],
     [Périmètre], [Fabrication (part allouée) et usage du smartphone, réseau mobile, serveur, SMS, affiches. Exclus : développement logiciel, déplacements de l'équipe ; fin de vie traitée qualitativement.],
     [Électricité], [Intensité carbone tunisienne d'environ 483 g CO#sub[2]e/kWh (2025), électricité produite à 96 % à partir du gaz (D10, D11).],
     [Méthode], [Ordre de grandeur (screening), et non ACV normée ISO 14040/14044.],
@@ -884,13 +886,13 @@ Synthèse : T1 réussie par les quatre participants concernés (16 secondes en m
     ([Poste], [Hypothèse], [kg CO#sub[2]e]),
     [Smartphone (part allouée)], [31 kg CO#sub[2]e de fabrication (ADEME, D12) sur trois ans ; Tawa représente 1,5 % du temps d'usage], [0,155],
     [Réseau mobile], [2 Mo par jour sur 220 jours, soit 0,44 Go ; 0,1 kWh/Go ; 0,483 kg/kWh], [0,021],
-    [Serveur], [30 W en continu, soit 263 kWh/an et 127 kg, répartis sur 5 000 usagers], [0,025],
-    [SMS], [440 SMS par an à 0,1 g par SMS (valeur majorante)], [0,044],
-    [Affiches], [100 affiches à 50 g CO#sub[2]e, réparties sur 5 000 usagers], [0,001],
-    [*Total (majorant)*], [La ligne SMS compte la charge d'un usager SMS], [*0,25*],
+    [Serveur], [30 W en continu, soit 263 kWh/an et 127 kg, répartis sur 1 500 usagers (pilote, année 1)], [0,085],
+    [SMS], [220 SMS par an (une demande par jour) à 0,1 g par SMS (valeur majorante)], [0,022],
+    [Affiches], [100 affiches à 50 g CO#sub[2]e, réparties sur 1 500 usagers], [0,003],
+    [*Total (majorant)*], [Additionne smartphone et SMS, alors qu'un usager utilise en général l'un ou l'autre], [*0,29*],
   ))
 #grid(columns: (1fr, 1fr), gutter: 10pt,
-  cell([Bénéfice supposé], "sparkles", c: good)[Si l'information évite à un usager cinq trajets en taxi de 8 km par an, avec environ 0,2 kg CO#sub[2]e/km pour une voiture et 0,1 pour le bus par passager : 5 × 8 × (0,2 - 0,1), soit *environ 4 kg CO#sub[2]e évités par an*. Éviter un seul trajet de 2,5 km en voiture par an compense l'empreinte de Tawa.],
+  cell([Bénéfice supposé], "sparkles", c: good)[Si l'information évite à un usager cinq trajets en taxi de 8 km par an, avec environ 0,2 kg CO#sub[2]e/km pour une voiture et 0,1 pour le bus par passager : 5 × 8 × (0,2 - 0,1), soit *environ 4 kg CO#sub[2]e évités par an*. Faire en bus plutôt qu'en voiture un seul trajet de 3 km par an compense l'empreinte annuelle de Tawa.],
   cell([Limites et effets négatifs], "triangle-alert", c: bad)[
     - Facteurs réseau et SMS incertains (de 2 à 5 fois) ; le total reste inférieur à 1 kg par an.
     - Le bénéfice dépend d'un report modal non encore mesuré, suivi par K7.
@@ -898,8 +900,8 @@ Synthèse : T1 réussie par les quatre participants concernés (16 secondes en m
     - Risque d'exclusion des personnes qui ne lisent pas l'affiche, d'où le serveur vocal envisagé.
     - Usage du téléphone au bord de la route.],
 )
-#keybox([Distinction des résultats])[*Mesurés :* aucun à ce stade ; ils seront produits pendant le pilote (K1 à K7). *Estimés :* empreinte d'environ 0,25 kg CO#sub[2]e par usager et par an. *Supposés :* environ 4 kg CO#sub[2]e évités par usager et par an, et réduction du temps d'attente.]
-#apport[L'ACV a confirmé que l'impact environnemental de Tawa est dominé par la *fabrication des téléphones*. D'où le choix de ne rien exiger de neuf (SMS, anciens téléphones) et de ne pas ajouter de matériel (GPS), même si cette idée avait un fort impact potentiel.]
+#keybox([Distinction des résultats])[*Mesurés :* aucun à ce stade ; ils seront produits pendant le pilote (K1 à K7). *Estimés :* empreinte d'environ 0,3 kg CO#sub[2]e par usager et par an. *Supposés :* environ 4 kg CO#sub[2]e évités par usager et par an, et réduction du temps d'attente.]
+#apport[L'ACV montre que la *fabrication du téléphone* représente environ la moitié de l'empreinte (0,155 kg sur 0,29), devant le serveur. D'où le choix de ne rien exiger de neuf (SMS, anciens téléphones) et de ne pas ajouter de matériel (GPS), même si cette idée avait un fort impact potentiel.]
 
 // =====================================================================
 = Prochaines étapes et MVP
@@ -909,7 +911,7 @@ Synthèse : T1 réussie par les quatre participants concernés (16 secondes en m
     [Décembre 2026], [Second cycle d'entretiens et de tests sur un deuxième arrêt], [Insights confirmés], [Mohamed Yassine Taieb, Adem Saidi],
     [Janvier 2027], [*MVP* : application web, bot WhatsApp, SMS manuel sur un arrêt et deux ou trois lignes], [100 usagers, 3 signalements par heure en pointe], [Mohamed Amine Haouas],
     [Février à mars 2027], [Pilote INSAT : affiches, ambassadeurs, tableau de bord vie étudiante], [K1 atteint pour 70 %, K3 de 15 %], [Youssef Aridhi],
-    [Avril 2027], [Passerelle SMS automatique, version arabe, déclaration INPDP], [Coût SMS inférieur à 0,03 DT par usager et par mois], [Ala Eddine Zaouali],
+    [Avril 2027], [Passerelle SMS automatique, version arabe, déclaration INPDP], [0,03 DT par SMS au plus, soit 1 500 DT pour 50 000 SMS par an], [Ala Eddine Zaouali],
     [Mai 2027], [Bilan d'impact, première licence, dossier de subvention ou d'incubation], [Un contrat ou une lettre d'intention], [Oussema Kraiem],
     [2027 et 2028], [Extension à cinq campus, intégration du flux officiel dès sa disponibilité], [8 000 utilisateurs actifs mensuels], [Youssef Sghairi],
   ))
@@ -936,7 +938,7 @@ Coordinateur : *#coordinateur*. Chaque membre a pris en charge un volet du proje
 
 // =====================================================================
 #heading(numbering: none)[Conclusion]
-Partis de l'incertitude sur le passage du bus, nous sommes passés d'une idée d'application d'horaires à un service d'information *collaboratif, inclusif et gratuit*. L'enquête a montré que l'information existe déjà chez les usagers, le benchmark que l'espace « frais et accessible » est libre, et les tests qu'une fourchette justifiée inspire plus confiance qu'une fausse précision.
+Partis de l'incertitude sur le passage du bus, nous sommes passés d'une idée d'application d'horaires à un service gratuit où les usagers s'informent entre eux, y compris par SMS. L'enquête a montré que l'information existe déjà chez les usagers, le benchmark qu'aucune offre ne combine information récente et accès sans data, et les tests que les usagers se méfient d'une heure annoncée à la minute.
 
 Tawa respecte les deux contraintes du sujet : aucun surcoût pour l'usager et un accès sans smartphone. Ses limites, le démarrage à froid et la dépendance aux partenariats, seront mesurées pendant le pilote INSAT de 2027 grâce aux indicateurs K1 à K7.
 
@@ -976,11 +978,11 @@ Tawa respecte les deux contraintes du sujet : aucun surcoût pour l'usager et un
     ([Poste], [Calcul], [Résultat]),
     [Smartphone], [31 kg ÷ 3 ans × 1,5 %], [0,155 kg],
     [Réseau], [2 Mo × 220 = 0,44 Go ; 0,44 × 0,1 kWh = 0,044 kWh ; × 0,483 kg/kWh], [0,021 kg],
-    [Serveur], [0,030 kW × 8 760 h = 263 kWh ; × 0,483 = 127 kg ; ÷ 5 000], [0,025 kg],
-    [SMS], [2 SMS × 220 jours = 440 ; × 0,1 g], [0,044 kg],
-    [Affiches], [100 × 0,05 kg = 5 kg ; ÷ 5 000], [0,001 kg],
-    [*Total*], [], [*0,246 kg, soit environ 0,25 kg*],
-    [Sensibilité], [Facteurs réseau et SMS × 5, part d'usage du téléphone × 2], [environ 0,7 kg],
+    [Serveur], [0,030 kW × 8 760 h = 263 kWh ; × 0,483 = 127 kg ; ÷ 1 500], [0,085 kg],
+    [SMS], [1 SMS × 220 jours = 220 ; × 0,1 g], [0,022 kg],
+    [Affiches], [100 × 0,05 kg = 5 kg ; ÷ 1 500], [0,003 kg],
+    [*Total*], [], [*0,286 kg, soit environ 0,3 kg*],
+    [Sensibilité], [Facteurs réseau et SMS × 5, part d'usage du téléphone × 2], [environ 0,6 kg],
     [Bénéfice supposé], [5 trajets × 8 km × (0,2 - 0,1) kg/km], [4 kg évités],
   ))
 Les facteurs « voiture 0,2 kg/km » et « bus 0,1 kg par passager et par km » sont des ordres de grandeur courants (Base Empreinte de l'ADEME), à affiner pour le contexte tunisien (taux de remplissage, âge du parc).
@@ -997,7 +999,7 @@ Les facteurs « voiture 0,2 kg/km » et « bus 0,1 kg par passager et par km » 
     [D6], [INT, tableau de bord Data mobile, décembre 2024. #link("https://intt.tn/upload/files/TB4_Data-Mobile%20-12-2024.pdf")],
     [D7], [AllAfrica, « Transport public : bientôt une application mobile pour suivre les horaires en temps réel », octobre 2026. #link("https://fr.allafrica.com/stories/202610200754.html") ; Business News, 21 octobre 2026. #link("https://businessnews.com.tn/2026/10/21/transport-public-le-ministere-veut-numeriser-le-calvaire-des-tunisiens/1424209/")],
     [D8], [L'Économiste Maghrébin, « Transtu renforce son parc et lance l'application Wassalni », septembre 2019. #link("https://leconomistemaghrebin.com/2019/09/12/transtu-renforce-parc-lance-application-wassalni")],
-    [D9], [Moovit, page d'arrêt à Tunis. #link("https://moovitapp.com/index/en/public_transit-Tunis-Torino-stop_30091664-222")],
+    [D9], [Moovit, application de calcul d'itinéraires, réseau de Tunis. #link("https://moovitapp.com")],
     [D10], [LowCarbonPower, intensité carbone de l'électricité en Tunisie. #link("https://lowcarbonpower.org/region/Tunisia")],
     [D11], [GIZ, fiche projet TETA (mix électrique à 96 % gaz), 2023. #link("https://www.giz.de/en/downloads/giz-2023-fr-factsheet-TETA.pdf")],
     [D12], [INSEE, d'après ADEME et Arcep (2022), « Équipements électroniques et conséquences environnementales » ; Ekwateur, valeur ADEME de 31 kg CO#sub[2]e. #link("https://www.insee.fr/fr/statistiques/8616809") ; #link("https://ekwateur.fr/blog/enjeux-environnementaux/empreinte-carbone-smartphone/")],
